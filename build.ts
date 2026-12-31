@@ -39,7 +39,7 @@ const CAPTIONS: Record<string, string> = {
 };
 
 /** Batches in src/public/signals.json, oldest first. */
-const BATCHES = ["Aug 2015", "Sep 2015", "<b>Jan&nbsp;2016<br>shared clock</b>", "Apr 2016", "Jul 2016"];
+const BATCHES = ["Aug 2015", "Sep 2015", "<b>Jan&nbsp;2016 <i>shared clock</i></b>", "Apr 2016", "Jul 2016"];
 
 const CAREER = [
   { from: 2016, to: 2022, what: "BE (Hons), Software Engineering", where: "Victoria University of Wellington" },

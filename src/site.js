@@ -80,7 +80,13 @@ function choose(change, ocean) {
   if (!CHEMISTRY.includes(picked.id)) picked.view = "fish";
   const after = shapeName();
   $$("[data-species]").forEach((a) => a.classList.toggle("shown", a.dataset.species === picked.id));
-  $$("[data-pick]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pick === picked.id));
+  $$("[data-pick]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.pick === picked.id);
+    if (b.dataset.pick !== picked.id) return;
+    // On short phones the names are one row that slides sideways.
+    const [row, button] = [b.parentElement.getBoundingClientRect(), b.getBoundingClientRect()];
+    b.parentElement.scrollBy({ left: button.left + button.width / 2 - row.left - row.width / 2, behavior: still ? "instant" : "smooth" });
+  });
   $$("[data-view]").forEach((b) => {
     b.setAttribute("aria-pressed", b.dataset.view === picked.view);
     b.disabled = b.dataset.view === "chemistry" && !CHEMISTRY.includes(picked.id);
@@ -174,7 +180,7 @@ async function startOcean() {
       bottom -= name === "columns" ? 28 : 48;
       if (name === "drifted" || name === "aligned") left += 56;
     }
-    bottom = Math.max(bottom, top + 80);
+    bottom = Math.max(bottom, top + 40);
     const middle = 1 - (top + bottom) / high;
     const h = (bottom - top) / high;
     const x = (left + right - innerWidth) / high;
@@ -230,6 +236,7 @@ async function startOcean() {
       element.style.top = `${h / 2 - ((b.y + b.h) * h) / 2}px`;
       element.style.width = `${b.w * h}px`;
       element.style.height = `${b.h * h}px`;
+      element.classList.toggle("small", b.h * h < 200);
     }
   };
   arrange();
