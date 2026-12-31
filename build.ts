@@ -1,155 +1,128 @@
 /**
- * Static site build.
+ * Static site build: `bun run build`
  *
- *   bun run build
- *
- * Reads the hand-written HTML in `src/`, fills the `{{placeholders}}` from the
- * JSON in `content/`, and writes the finished site to `docs/`, which GitHub
- * Pages serves. Everything in `src/public/` is copied across unchanged.
+ * Fills the {{placeholders}} in src/*.html from content/*.json and writes the
+ * finished site to docs/. Files in src/public/ are copied across unchanged.
  */
-import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 
 const ROOT = import.meta.dir;
 const SRC = join(ROOT, "src");
-const CONTENT = join(ROOT, "content");
 const OUT = join(ROOT, "docs");
 
-interface Link {
-  label: string;
-  href: string;
-}
-
+interface Link { label: string; href: string }
 interface Site {
-  name: string;
-  title: string;
-  description: string;
-  url: string;
-  role: string;
-  affiliation: string;
-  tagline: string;
-  email: string;
-  links: Link[];
-  about: string[];
-  research: {
-    intro: string[];
-  };
-  repo: string;
+  name: string; title: string; description: string; url: string; role: string; affiliation: string;
+  email: string; links: Link[]; about: string[]; repo: string;
 }
-
 interface Publication {
-  id: string;
-  year: number;
-  title: string;
-  authors?: string;
-  venue: string;
-  kind: string;
-  abstract: string;
-  pdf?: string;
-  doi?: string | null;
-  links: Link[];
-  bibtex?: string | null;
+  id: string; year: number; title: string; authors?: string; venue: string; kind: string; abstract: string;
+  pdf?: string; doi?: string | null; links: Link[]; bibtex?: string | null;
 }
-
-interface Project {
-  id?: string;
-  title: string;
-  tags: string[];
-  href: string;
-  description: string;
-  links?: Link[];
+interface Project { id: string; title: string; href: string; tags: string[]; description: string; links?: Link[] }
+interface Task {
+  id: string; question: string; samples: string; answer: string; chance: number;
+  results: { method: string; accuracy: number; sd: number }[];
 }
+type Point = [reading: number, intensity: number];
 
-/** Escape text for use inside HTML content or attribute values. */
-function esc(value: string | number): string {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+/** Projects not named here land in the last group. */
+const GROUPS: { title: string; ids: string[] }[] = [
+  { title: "For reading fish", ids: ["fishy-business", "joint-align", "chroma-dcnn"] },
+  { title: "For doing research", ids: ["gpu-spooler", "taura", "ruru", "qsh"] },
+  { title: "For everything else", ids: [] },
+];
 
-/** Escape text, then turn [label](https://url) into links. Nothing else is interpreted. */
-function inline(text: string): string {
-  return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label: string, href: string) => {
-    return `<a href="${href}" rel="noopener">${label}</a>`;
+const BENCHMARK = "OPLS-DA";
+const TRACE_TOP = 20; // million counts at the top of the hero
+const TRACE_END = 4815;
+
+const esc = (value: string | number) =>
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Escape text, then allow [label](https://url) links. */
+const inline = (text: string) =>
+  esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+
+const anchor = ({ label, href }: Link) => `<a href="${esc(href)}">${esc(label)}</a>`;
+
+/** Drop links that point somewhere already listed. */
+function unique(links: Link[]): Link[] {
+  const seen = new Set<string>();
+  return links.filter(({ href }) => {
+    const key = href.toLowerCase().replace(/\/$/, "");
+    return !seen.has(key) && seen.add(key);
   });
 }
 
-/** Split text on blank lines and wrap each block in a paragraph. */
-function paragraphs(text: string): string {
-  return text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .map((p) => `<p>${esc(p)}</p>`)
-    .join("\n");
+function tracePath(points: Point[]): string {
+  return "M" + points.map(([x, y]) => `${x} ${+(100 - (y / TRACE_TOP) * 100).toFixed(2)}`).join("L");
 }
 
-function isExternal(href: string): boolean {
-  return /^https?:\/\//.test(href);
-}
-
-function anchor(link: Link, extra = ""): string {
-  const rel = isExternal(link.href) ? ' rel="noopener"' : "";
-  return `<a href="${esc(link.href)}"${rel}${extra}>${esc(link.label)}</a>`;
-}
-
-function renderHeroLinks(site: Site): string {
-  return site.links.map((l) => `<li>${anchor(l)}</li>`).join("\n        ");
-}
-
-function renderParagraphs(items: string[]): string {
-  return items.map((p) => `<p>${inline(p)}</p>`).join("\n      ");
+function renderTask(task: Task): string {
+  const best = task.results[0].accuracy;
+  const rows = task.results.map(({ method, accuracy, sd }) => {
+    const kind = method === BENCHMARK ? ' class="benchmark"' : accuracy === best ? ' class="best"' : "";
+    const low = Math.max(0, accuracy - sd);
+    const high = Math.min(100, accuracy + sd);
+    return `<tr${kind}><th scope="row">${esc(method)}</th><td class="plot" aria-hidden="true"><i style="left:${low.toFixed(2)}%;width:${(high - low).toFixed(2)}%"></i><b style="left:${accuracy}%"></b></td><td class="score">${(Math.round(accuracy * 10) / 10).toFixed(1)}%</td></tr>`;
+  });
+  return `<section class="task" id="q-${task.id}" style="--chance:${task.chance}%">
+          <div class="task-text">
+            <h3>${esc(task.question)}</h3>
+            <p>${esc(task.answer)}</p>
+            <p class="samples">${esc(task.samples)}</p>
+          </div>
+          <table>
+            <caption class="visually-hidden">${esc(task.question)} Balanced test accuracy by method. Guessing scores ${task.chance.toFixed(1)}%.</caption>
+            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, ${task.chance.toFixed(0)}%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
+            <tbody>
+              ${rows.join("\n              ")}
+            </tbody>
+          </table>
+        </section>`;
 }
 
 function renderPublication(pub: Publication): string {
-  const primary = pub.links[0]?.href ?? (pub.pdf ? `/${pub.pdf}` : undefined);
-  const title = primary
-    ? `<a href="${esc(primary)}"${isExternal(primary) ? ' rel="noopener"' : ""}>${esc(pub.title)}</a>`
-    : esc(pub.title);
-
-  const actions: string[] = [];
-  if (pub.pdf) actions.push(`<li><a href="/${esc(pub.pdf)}">PDF</a></li>`);
-  for (const link of pub.links) actions.push(`<li>${anchor(link)}</li>`);
-  if (pub.doi) {
-    actions.push(`<li><a href="https://doi.org/${esc(pub.doi)}" rel="noopener">DOI</a></li>`);
-  }
-  const bib = pub.bibtex
-    ? `\n          <details>\n            <summary>BibTeX</summary>\n            <pre>${esc(pub.bibtex)}</pre>\n          </details>`
-    : "";
-
-  return `<li class="pub" id="${esc(pub.id)}">
-          <p class="meta"><time datetime="${pub.year}">${pub.year}</time> · ${esc(pub.kind)} · ${esc(pub.venue)}</p>
-          <h3>${title}</h3>${pub.authors ? `\n          <p class="authors">${esc(pub.authors)}</p>` : ""}
-          <details>
-            <summary>Abstract</summary>
-            ${paragraphs(pub.abstract).split("\n").join("\n            ")}
-          </details>
-          <ul class="actions" aria-label="Links for ${esc(pub.title)}">
-            ${actions.join("\n            ")}
-          </ul>${bib}
+  const links = unique([
+    ...(pub.pdf ? [{ label: "PDF", href: `/${pub.pdf}` }] : []),
+    ...pub.links,
+    ...(pub.doi ? [{ label: "DOI", href: `https://doi.org/${pub.doi}` }] : []),
+  ]);
+  const abstract = pub.abstract.split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join("");
+  return `<li id="${esc(pub.id)}">
+          <p class="year">${pub.year}</p>
+          <div>
+            <h3>${esc(pub.title)}</h3>
+            <p>${esc(pub.kind)}, ${esc(pub.venue)}${pub.authors ? `<br>${esc(pub.authors)}` : ""}</p>
+            <p class="links">${links.map(anchor).join(" ")}</p>
+            <details><summary>Abstract</summary>${abstract}</details>
+            ${pub.bibtex ? `<details><summary>BibTeX</summary><pre>${esc(pub.bibtex)}</pre></details>` : ""}
+          </div>
         </li>`;
 }
 
-function renderProject(project: Project): string {
-  const id = project.id ? ` id="${esc(project.id)}"` : "";
-  // Always spell the links out: "Website" when the title goes to a live site, then Source, Docs, Article...
-  const isRepo = /^https?:\/\/(www\.)?github\.com\//.test(project.href);
-  const extra = [...(isRepo ? [] : [{ label: "Website", href: project.href }]), ...(project.links ?? [])];
-  const actions = extra.length
-    ? `\n          <ul class="actions" aria-label="Links for ${esc(project.title)}">\n            ${extra
-        .map((l) => `<li>${anchor(l)}</li>`)
-        .join("\n            ")}\n          </ul>`
-    : "";
-  return `<li class="project"${id}>
-          <h3>${anchor({ label: project.title, href: project.href })}</h3>
-          <p class="tags">${project.tags.map(esc).join(" · ")}</p>
-          <p>${esc(project.description)}</p>${actions}
-        </li>`;
+function renderProjects(projects: Project[]): string {
+  const named = new Set(GROUPS.flatMap((g) => g.ids));
+  return GROUPS.map(({ title, ids }) => {
+    const items = projects.filter((p) => (ids.length ? ids.includes(p.id) : !named.has(p.id)));
+    return `<section class="group">
+        <h3>${esc(title)}</h3>
+        <ul>${items.map((p) => {
+          const more = unique([{ label: "", href: p.href }, ...(p.links ?? [])]).slice(1);
+          return `
+          <li id="${esc(p.id)}">
+            <h4>${anchor({ label: p.title, href: p.href })}</h4>
+            <p>${esc(p.description)}</p>${more.length ? `
+            <p class="links">${more.map(anchor).join(" ")}</p>` : ""}
+          </li>`;
+        }).join("")}
+        </ul>
+      </section>`;
+  }).join("\n      ");
 }
 
-/** Replace every `{{key}}` in the template; unknown keys are an error. */
 function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
     if (!(key in values)) throw new Error(`No value for placeholder {{${key}}}`);
@@ -157,61 +130,46 @@ function fill(template: string, values: Record<string, string>): string {
   });
 }
 
-async function readJson<T>(name: string): Promise<T> {
-  return (await Bun.file(join(CONTENT, name)).json()) as T;
-}
+const readJson = async <T>(name: string) => (await Bun.file(join(ROOT, "content", name)).json()) as T;
 
 export async function build(): Promise<void> {
-  const started = performance.now();
-  const site = await readJson<Site>("site.json");
-  const publications = await readJson<Publication[]>("publications.json");
-  const projects = await readJson<Project[]>("projects.json");
-
+  const [site, tasks, trace, publications, projects] = await Promise.all([
+    readJson<Site>("site.json"),
+    readJson<Task[]>("tasks.json"),
+    readJson<{ points: Point[] }>("trace.json"),
+    readJson<Publication[]>("publications.json"),
+    readJson<Project[]>("projects.json"),
+  ]);
   publications.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
-  // Projects keep the order of content/projects.json; use `site move` to change it.
 
-  const common: Record<string, string> = {
+  const values: Record<string, string> = {
     name: esc(site.name),
-    title: esc(site.title),
     description: esc(site.description),
     url: esc(site.url),
-    year: String(new Date().getFullYear()),
-    repo: esc(site.repo),
-  };
-
-  const indexValues: Record<string, string> = {
-    ...common,
     role: esc(site.role),
     affiliation: esc(site.affiliation),
-    tagline: esc(site.tagline),
     email: esc(site.email),
-    hero_links: renderHeroLinks(site),
-    about: renderParagraphs(site.about),
-    research: renderParagraphs(site.research.intro),
+    repo: esc(site.repo),
+    trace: tracePath(trace.points),
+    trace_end: String(TRACE_END),
+    trace_data: JSON.stringify(trace.points),
+    tasks: tasks.map(renderTask).join("\n        "),
     publications: publications.map(renderPublication).join("\n        "),
-    projects: projects.map(renderProject).join("\n        "),
+    projects: renderProjects(projects),
+    about: site.about.map((p) => `<p>${inline(p)}</p>`).join("\n          "),
+    links: site.links.map((l) => `<li>${anchor(l)}</li>`).join(""),
   };
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
-
-  // Static files first, so a generated page can never be overwritten by one.
   await cp(join(SRC, "public"), OUT, { recursive: true });
   await Bun.write(join(OUT, ".nojekyll"), "");
-
-  for (const file of await readdir(SRC)) {
-    const path = join(SRC, file);
-    if ((await stat(path)).isDirectory()) continue;
-    const text = await Bun.file(path).text();
-    const values = file === "index.html" ? indexValues : common;
-    const output = file.endsWith(".html") ? fill(text, values) : text;
-    await Bun.write(join(OUT, file), output);
+  for (const entry of await readdir(SRC, { withFileTypes: true })) {
+    if (!entry.isFile() || entry.name.startsWith(".")) continue;
+    const text = await Bun.file(join(SRC, entry.name)).text();
+    await Bun.write(join(OUT, entry.name), entry.name.endsWith(".html") ? fill(text, values) : text);
   }
-
-  const ms = Math.round(performance.now() - started);
-  console.log(`Built ${publications.length} publications and ${projects.length} projects into docs/ in ${ms}ms`);
+  console.log(`Built ${publications.length} publications and ${projects.length} projects into docs/`);
 }
 
-if (import.meta.main) {
-  await build();
-}
+if (import.meta.main) await build();

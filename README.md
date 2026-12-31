@@ -10,16 +10,18 @@ writes the finished site to `docs/`, which GitHub Pages serves from the
 ## Layout
 
 ```
-content/      Editable content (site.json, publications.json, projects.json)
-src/          Hand-written pages, styles and script
-  index.html  Page template with {{placeholders}} for content
-  404.html    Not-found page
-  styles.css
-  public/     Copied as-is into docs/ (PDFs, favicon)
-build.ts      Renders src/ + content/ into docs/
-dev.ts        Local preview with rebuild on change
-tools/        `site` CLI and TUI for editing content (cli.ts, tui.ts, content.ts)
-docs/         Build output. Committed, served by GitHub Pages.
+content/
+  site.json, publications.json, projects.json   Edited with the `site` command
+  tasks.json   The five research questions, with accuracies from thesis tables 4.2, 4.3, 5.2, 5.3 and 6.2 to 6.4
+  trace.json   Snapper skin chromatogram, digitised from Figure 1 of the 2022 paper
+src/
+  index.html, 404.html   Templates with {{placeholders}}
+  site.css, site.js      Styles, and the trace readout, question tabs and alignment slider
+  public/                Copied as-is into docs/ (PDFs, favicon)
+build.ts   Renders src/ + content/ into docs/. Project groups are set here.
+dev.ts     Local preview with rebuild and reload on change
+tools/     `site` CLI and TUI for editing content
+docs/      Build output. Committed, served by GitHub Pages.
 ```
 
 ## Working on the site

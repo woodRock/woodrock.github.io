@@ -1,82 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}}</title>
+  <title>{{name}}, AI for reading fish</title>
   <meta name="description" content="{{description}}">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="{{title}}">
+  <meta name="theme-color" content="#f4b5a6">
+  <meta property="og:title" content="{{name}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{url}}/">
   <link rel="canonical" href="{{url}}/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/site.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="/" aria-label="{{name}}, home">{{name}}</a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
+  <div class="hero">
+    <header>
+      <a class="name" href="/">{{name}}</a>
+      <nav aria-label="Main">
+        <a href="#questions">Research</a>
+        <a href="#papers">Papers</a>
+        <a href="#software">Software</a>
+        <a href="#about">About</a>
+        <a href="mailto:{{email}}">Email</a>
       </nav>
+    </header>
+
+    <div class="trace" id="trace">
+      <svg viewBox="0 0 {{trace_end}} 100" preserveAspectRatio="none" role="img" aria-label="Gas chromatogram of snapper skin: a flat line broken by a few tall, narrow peaks, most of them near the start.">
+        <path d="{{trace}}"/>
+      </svg>
+      <div class="pitch">
+        <h1>This is a snapper.</h1>
+        <p>More precisely, it’s the fatty acids in a snapper’s skin. Turn a fish into oil or meal and its fins and markings are gone, but its chemistry can still give it away.</p>
+        <p>I’m Jesse Wood. I train AI to read that chemistry, so a seafood label can be checked against what’s in the packet.</p>
+      </div>
+      <output class="readout" hidden></output>
     </div>
-  </header>
+    <p class="source"><span>Gas chromatogram, redrawn from Figure 1 of <a href="#wood2022automated">Automated Fish Classification</a></span><span>Time →</span></p>
+  </div>
 
-  <main id="main" class="container">
-
-    <section class="hero" aria-labelledby="hero-heading">
-      <p class="eyebrow">{{role}}</p>
-      <h1 id="hero-heading">{{name}}</h1>
-      <p class="lede">{{tagline}}</p>
-      <p class="muted">{{affiliation}}</p>
-      <ul class="link-row" aria-label="Contact links">
-        <li><a href="mailto:{{email}}">Email</a></li>
-        {{hero_links}}
-      </ul>
+  <main id="main">
+    <section id="questions" class="wrap">
+      <div class="intro">
+        <h2>Five questions to ask a fish</h2>
+        <div>
+          <p>For my PhD I worked with rapid evaporative ionisation mass spectrometry (REIMS). A laser turns a speck of tissue into vapour, and the instrument sorts what comes off by mass. Each sample becomes 2,080 measurements.</p>
+          <p>Then I put five questions to the data. Each dot below is one method’s score, and the bar through it is one standard deviation. OPLS-DA is the method the field normally uses.</p>
+        </div>
+      </div>
+      <div class="tasks">
+        {{tasks}}
+      </div>
+      <p class="note">Balanced test accuracy, from <a href="#wood2026machine">my thesis</a>. The code is in <a href="#fishy-business">Fishy Business</a>.</p>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
-      {{about}}
+    <section id="now" class="now">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Now: getting the peaks to line up</h2>
+          <div>
+            <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS) to check which species a sample came from. The same compound can reach the detector a little earlier or later each time, so two runs of the same fish may not look alike to a computer.</p>
+            <p>Kaitiakitanga guides this work, along with a wish to protect the sea from illegal, unreported and unregulated fishing.</p>
+          </div>
+        </div>
+        <figure class="align" id="align" hidden>
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="run-a"/><path class="run-b"/></svg>
+          <div class="control">
+            <label for="shift">Slide the second run until it matches the first</label>
+            <input id="shift" type="range" min="-100" max="100" value="0" step="1">
+            <output for="shift" id="match"></output>
+          </div>
+          <figcaption>Both lines are part of the snapper trace above. I moved the second one sideways.</figcaption>
+        </figure>
+        <p class="after">Real drift also stretches and squeezes, and it changes from batch to batch. <a href="#joint-align">Joint Align</a> corrects for that across many batches at once. <a href="#chroma-dcnn">Chroma DCNN</a> then tells snapper, gurnard, tarakihi and blue cod apart.</p>
+      </div>
     </section>
 
-    <section id="research" class="section" aria-labelledby="research-heading">
-      <h2 id="research-heading">Research</h2>
-      {{research}}
-    </section>
-
-    <section id="publications" class="section" aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
-      <ol class="pub-list" reversed>
+    <section id="papers" class="wrap">
+      <h2>Papers</h2>
+      <ol class="papers">
         {{publications}}
       </ol>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <ul class="project-list">
-        {{projects}}
-      </ul>
+    <section id="software" class="wrap">
+      <h2>Software</h2>
+      {{projects}}
     </section>
 
+    <section id="about" class="about">
+      <div class="wrap">
+        <div>
+          <h2>About</h2>
+          <p class="role">{{role}}, {{affiliation}}</p>
+        </div>
+        <div class="bio">
+          {{about}}
+          <ul><li><a href="mailto:{{email}}">{{email}}</a></li>{{links}}</ul>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© {{year}} {{name}}</p>
-      <p><a href="{{repo}}">Source</a></p>
-    </div>
-  </footer>
+  <footer class="wrap"><span>{{name}}, Wellington, Aotearoa New Zealand</span><a href="{{repo}}">Source for this site</a></footer>
+  <script type="application/json" id="trace-data">{{trace_data}}</script>
 </body>
 </html>

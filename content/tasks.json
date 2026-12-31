@@ -1,0 +1,562 @@
+[
+  {
+    "id": "species",
+    "question": "What species is it?",
+    "samples": "106 samples, hoki or mackerel",
+    "answer": "The easy one. A decision tree that checks just two of the 2,080 measurements scores 99.2%. A mixture-of-experts transformer scores 100%.",
+    "chance": 50,
+    "results": [
+      {
+        "method": "MoE Transformer",
+        "accuracy": 100.0,
+        "sd": 0.0
+      },
+      {
+        "method": "Ensemble Transformer",
+        "accuracy": 99.67,
+        "sd": 1.13
+      },
+      {
+        "method": "Decision tree",
+        "accuracy": 99.17,
+        "sd": 0.0
+      },
+      {
+        "method": "Transformer",
+        "accuracy": 99.17,
+        "sd": 1.67
+      },
+      {
+        "method": "CNN + LSTM + Transformer",
+        "accuracy": 99.0,
+        "sd": 1.95
+      },
+      {
+        "method": "LSTM",
+        "accuracy": 98.84,
+        "sd": 1.76
+      },
+      {
+        "method": "VAE",
+        "accuracy": 98.64,
+        "sd": 1.94
+      },
+      {
+        "method": "Mamba",
+        "accuracy": 98.27,
+        "sd": 2.14
+      },
+      {
+        "method": "Genetic programming",
+        "accuracy": 97.89,
+        "sd": 2.59
+      },
+      {
+        "method": "KAN",
+        "accuracy": 97.41,
+        "sd": 2.45
+      },
+      {
+        "method": "CNN",
+        "accuracy": 96.87,
+        "sd": 3.24
+      },
+      {
+        "method": "OPLS-DA",
+        "accuracy": 96.39,
+        "sd": 4.44
+      },
+      {
+        "method": "Linear discriminant analysis",
+        "accuracy": 92.29,
+        "sd": 0.0
+      },
+      {
+        "method": "Random forest",
+        "accuracy": 90.05,
+        "sd": 0.56
+      },
+      {
+        "method": "Voting ensemble",
+        "accuracy": 87.84,
+        "sd": 0.4
+      },
+      {
+        "method": "Logistic regression",
+        "accuracy": 85.21,
+        "sd": 0.0
+      },
+      {
+        "method": "Support vector machine",
+        "accuracy": 84.58,
+        "sd": 0.0
+      },
+      {
+        "method": "k-nearest neighbours",
+        "accuracy": 79.37,
+        "sd": 0.0
+      },
+      {
+        "method": "Naive Bayes",
+        "accuracy": 66.67,
+        "sd": 0.0
+      }
+    ]
+  },
+  {
+    "id": "part",
+    "question": "Which part of the fish?",
+    "samples": "33 samples: fillets, heads, livers, skins, gonads, guts and frames",
+    "answer": "With so few samples to learn from, the standard method gets about half of them right. Combining several transformers raises that to 74.1%, though results still vary a lot from run to run.",
+    "chance": 14.29,
+    "results": [
+      {
+        "method": "Ensemble Transformer",
+        "accuracy": 74.13,
+        "sd": 5.89
+      },
+      {
+        "method": "CNN + LSTM + Transformer",
+        "accuracy": 73.97,
+        "sd": 5.86
+      },
+      {
+        "method": "Transformer",
+        "accuracy": 73.38,
+        "sd": 9.15
+      },
+      {
+        "method": "KAN",
+        "accuracy": 73.06,
+        "sd": 9.58
+      },
+      {
+        "method": "VAE",
+        "accuracy": 72.81,
+        "sd": 13.84
+      },
+      {
+        "method": "Mamba",
+        "accuracy": 72.62,
+        "sd": 7.24
+      },
+      {
+        "method": "MoE Transformer",
+        "accuracy": 72.46,
+        "sd": 9.17
+      },
+      {
+        "method": "LSTM",
+        "accuracy": 72.11,
+        "sd": 9.15
+      },
+      {
+        "method": "CNN",
+        "accuracy": 70.41,
+        "sd": 13.75
+      },
+      {
+        "method": "Random forest",
+        "accuracy": 61.67,
+        "sd": 0.0
+      },
+      {
+        "method": "Logistic regression",
+        "accuracy": 59.58,
+        "sd": 0.0
+      },
+      {
+        "method": "Genetic programming",
+        "accuracy": 55.45,
+        "sd": 19.19
+      },
+      {
+        "method": "Linear discriminant analysis",
+        "accuracy": 52.92,
+        "sd": 0.0
+      },
+      {
+        "method": "Support vector machine",
+        "accuracy": 52.33,
+        "sd": 2.57
+      },
+      {
+        "method": "Voting ensemble",
+        "accuracy": 52.33,
+        "sd": 2.57
+      },
+      {
+        "method": "OPLS-DA",
+        "accuracy": 51.17,
+        "sd": 22.16
+      },
+      {
+        "method": "Naive Bayes",
+        "accuracy": 48.33,
+        "sd": 0.0
+      },
+      {
+        "method": "k-nearest neighbours",
+        "accuracy": 39.17,
+        "sd": 0.0
+      },
+      {
+        "method": "Decision tree",
+        "accuracy": 35.5,
+        "sd": 4.35
+      }
+    ]
+  },
+  {
+    "id": "oil",
+    "question": "Is it contaminated with oil?",
+    "samples": "126 samples at seven levels, from 0% to 50% oil",
+    "answer": "The hard one. The best model names the exact level 49.1% of the time. It started out learning to spot mixed species, and that head start helped.",
+    "chance": 14.29,
+    "results": [
+      {
+        "method": "MoE Transformer, transfer learning",
+        "accuracy": 49.1,
+        "sd": 5.85
+      },
+      {
+        "method": "Pretrained Transformer",
+        "accuracy": 48.57,
+        "sd": 5.07
+      },
+      {
+        "method": "VAE",
+        "accuracy": 47.86,
+        "sd": 5.07
+      },
+      {
+        "method": "LSTM",
+        "accuracy": 46.9,
+        "sd": 4.74
+      },
+      {
+        "method": "Mamba",
+        "accuracy": 45.95,
+        "sd": 3.42
+      },
+      {
+        "method": "MoE Transformer",
+        "accuracy": 45.51,
+        "sd": 5.6
+      },
+      {
+        "method": "Transformer",
+        "accuracy": 45.19,
+        "sd": 5.73
+      },
+      {
+        "method": "Ensemble Transformer",
+        "accuracy": 44.46,
+        "sd": 6.83
+      },
+      {
+        "method": "KAN",
+        "accuracy": 44.29,
+        "sd": 3.64
+      },
+      {
+        "method": "CNN",
+        "accuracy": 41.43,
+        "sd": 8.63
+      },
+      {
+        "method": "Genetic programming",
+        "accuracy": 38.32,
+        "sd": 8.72
+      },
+      {
+        "method": "Random forest",
+        "accuracy": 32.45,
+        "sd": 2.32
+      },
+      {
+        "method": "Voting ensemble",
+        "accuracy": 28.13,
+        "sd": 1.0
+      },
+      {
+        "method": "OPLS-DA",
+        "accuracy": 26.43,
+        "sd": 6.0
+      },
+      {
+        "method": "Naive Bayes",
+        "accuracy": 25.54,
+        "sd": 0.0
+      },
+      {
+        "method": "k-nearest neighbours",
+        "accuracy": 25.0,
+        "sd": 0.0
+      },
+      {
+        "method": "Decision tree",
+        "accuracy": 23.4,
+        "sd": 2.06
+      },
+      {
+        "method": "Linear discriminant analysis",
+        "accuracy": 22.86,
+        "sd": 0.0
+      },
+      {
+        "method": "Logistic regression",
+        "accuracy": 20.89,
+        "sd": 0.0
+      },
+      {
+        "method": "Support vector machine",
+        "accuracy": 20.54,
+        "sd": 0.0
+      }
+    ]
+  },
+  {
+    "id": "mix",
+    "question": "Is it one species or a mix?",
+    "samples": "144 samples: pure hoki, pure mackerel, or both",
+    "answer": "Before training on this question, one transformer practised filling in hidden parts of a spectrum. That took it from 87.3% to 92.0%.",
+    "chance": 33.33,
+    "results": [
+      {
+        "method": "Pretrained Transformer",
+        "accuracy": 91.97,
+        "sd": 4.55
+      },
+      {
+        "method": "Ensemble Transformer",
+        "accuracy": 91.68,
+        "sd": 4.2
+      },
+      {
+        "method": "LSTM",
+        "accuracy": 91.62,
+        "sd": 5.74
+      },
+      {
+        "method": "KAN",
+        "accuracy": 90.92,
+        "sd": 6.62
+      },
+      {
+        "method": "Mamba",
+        "accuracy": 90.38,
+        "sd": 6.92
+      },
+      {
+        "method": "VAE",
+        "accuracy": 89.84,
+        "sd": 4.98
+      },
+      {
+        "method": "MoE Transformer",
+        "accuracy": 88.04,
+        "sd": 4.84
+      },
+      {
+        "method": "Transformer",
+        "accuracy": 87.25,
+        "sd": 5.09
+      },
+      {
+        "method": "MoE Transformer, transfer learning",
+        "accuracy": 83.44,
+        "sd": 6.91
+      },
+      {
+        "method": "CNN",
+        "accuracy": 83.03,
+        "sd": 5.48
+      },
+      {
+        "method": "OPLS-DA",
+        "accuracy": 79.96,
+        "sd": 7.5
+      },
+      {
+        "method": "Logistic regression",
+        "accuracy": 70.82,
+        "sd": 0.0
+      },
+      {
+        "method": "Linear discriminant analysis",
+        "accuracy": 70.82,
+        "sd": 0.0
+      },
+      {
+        "method": "Support vector machine",
+        "accuracy": 69.51,
+        "sd": 0.0
+      },
+      {
+        "method": "Voting ensemble",
+        "accuracy": 68.76,
+        "sd": 1.24
+      },
+      {
+        "method": "Genetic programming",
+        "accuracy": 65.85,
+        "sd": 13.66
+      },
+      {
+        "method": "Random forest",
+        "accuracy": 63.97,
+        "sd": 2.13
+      },
+      {
+        "method": "Decision tree",
+        "accuracy": 63.51,
+        "sd": 1.72
+      },
+      {
+        "method": "k-nearest neighbours",
+        "accuracy": 59.38,
+        "sd": 0.0
+      },
+      {
+        "method": "Naive Bayes",
+        "accuracy": 50.35,
+        "sd": 0.0
+      }
+    ]
+  },
+  {
+    "id": "batch",
+    "question": "Did these two come from the same batch?",
+    "samples": "2,556 pairs, from 72 fish in 24 batches",
+    "answer": "I built SpectroSim to answer this without being told which batch any fish came from. It reaches 70.8%. The best model trained on batch labels reaches 62.5%.",
+    "chance": 50,
+    "results": [
+      {
+        "method": "SpectroSim, Transformer",
+        "accuracy": 70.8,
+        "sd": 9.6
+      },
+      {
+        "method": "SpectroSim, MoE Transformer",
+        "accuracy": 70.4,
+        "sd": 10.4
+      },
+      {
+        "method": "SpectroSim, Ensemble Transformer",
+        "accuracy": 67.9,
+        "sd": 12.8
+      },
+      {
+        "method": "MoE Transformer, trained on labels",
+        "accuracy": 62.5,
+        "sd": 7.4
+      },
+      {
+        "method": "Transformer, trained on labels",
+        "accuracy": 61.5,
+        "sd": 7.1
+      },
+      {
+        "method": "Ensemble Transformer, trained on labels",
+        "accuracy": 60.8,
+        "sd": 7.4
+      },
+      {
+        "method": "Linear discriminant analysis",
+        "accuracy": 56.35,
+        "sd": 2.7
+      },
+      {
+        "method": "k-nearest neighbours",
+        "accuracy": 55.69,
+        "sd": 2.74
+      },
+      {
+        "method": "Naive Bayes",
+        "accuracy": 55.01,
+        "sd": 3.26
+      },
+      {
+        "method": "Support vector machine",
+        "accuracy": 54.19,
+        "sd": 2.87
+      },
+      {
+        "method": "Voting ensemble",
+        "accuracy": 54.14,
+        "sd": 2.81
+      },
+      {
+        "method": "Logistic regression",
+        "accuracy": 53.9,
+        "sd": 3.12
+      },
+      {
+        "method": "OPLS-DA",
+        "accuracy": 53.19,
+        "sd": 2.22
+      },
+      {
+        "method": "CNN, trained on labels",
+        "accuracy": 52.3,
+        "sd": 5.7
+      },
+      {
+        "method": "Decision tree",
+        "accuracy": 51.77,
+        "sd": 1.43
+      },
+      {
+        "method": "Mamba, trained on labels",
+        "accuracy": 51.3,
+        "sd": 7.7
+      },
+      {
+        "method": "ResNet, trained on labels",
+        "accuracy": 51.2,
+        "sd": 2.9
+      },
+      {
+        "method": "SpectroSim, CNN",
+        "accuracy": 50.6,
+        "sd": 12.4
+      },
+      {
+        "method": "SpectroSim, Mamba",
+        "accuracy": 50.6,
+        "sd": 4.7
+      },
+      {
+        "method": "KAN, trained on labels",
+        "accuracy": 50.4,
+        "sd": 2.5
+      },
+      {
+        "method": "Random forest",
+        "accuracy": 50.02,
+        "sd": 0.14
+      },
+      {
+        "method": "VAE, trained on labels",
+        "accuracy": 50.0,
+        "sd": 0.0
+      },
+      {
+        "method": "SpectroSim, ResNet",
+        "accuracy": 50.0,
+        "sd": 8.5
+      },
+      {
+        "method": "SpectroSim, KAN",
+        "accuracy": 50.0,
+        "sd": 0.0
+      },
+      {
+        "method": "SpectroSim, VAE",
+        "accuracy": 50.0,
+        "sd": 0.0
+      }
+    ]
+  }
+]
