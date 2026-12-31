@@ -2,9 +2,16 @@
 
 Personal site for Jesse Wood: research, publications, projects and contact.
 
-The page opens on a snapper drawn as a cloud of points. As you scroll, the same
-points become its vapour, a mass spectrum, the thesis results, five batches of
-chromatograms and then six species. Below that are projects, papers and a bio.
+The page opens on a snapper drawn as a cloud of pixels. As you scroll, the same
+pixels become its vapour, a mass spectrum, the thesis results, five batches of
+chromatograms and then six species. Below that are projects, each with its own
+small animated figure, then papers and a bio.
+
+Everything is drawn on one pixel grid. The water, the fish and the project
+figures share a cell size (`--px`, set by `ocean.js` from the window size) and
+the water and fish share a dither pattern, so nothing looks sharper than its
+neighbour. Headings use Wood Pixel, a bitmap font on 16 cells to the em, so
+heading sizes should stay multiples of 16px. Body text stays in Mona Sans.
 
 Plain HTML, CSS and JavaScript modules, with WebGL 2 written by hand. No
 framework and no runtime dependencies. Without WebGL or JavaScript the page
@@ -26,20 +33,28 @@ src/
   index.html, 404.html   Templates with {{placeholders}}
   site.css
   site.js      Scroll scenes, species picker, navigation, copy buttons
-  ocean.js     The point cloud and the water: shapes and shaders
-  figures.js   Small animated figures beside the featured projects
+  ocean.js     The point cloud and the water: shapes, shaders and the pixel grid
+  figures.js   One pixel figure per project, keyed by project id
   public/      Copied as-is into docs/ (PDFs, favicon, fonts, fish plates)
   public/signals.json   Real data behind the scenes, see below
-build.ts   Renders src/ + content/ into docs/. Featured projects and career dates are set here.
+build.ts   Renders src/ + content/ into docs/. Figure captions and career dates are set here.
 dev.ts     Local preview with rebuild and reload on change
 tools/     `site` CLI and TUI for editing content
+  font/make.py   Redraws Wood Pixel from Mona Sans (Python with Pillow and fontTools)
 docs/      Build output. Committed, served by GitHub Pages.
 ```
 
 `signals.json` holds three things: `spectrum` was digitised from thesis Figure
 3.1, `batches` comes from the Joint Align site's data, and `fingerprints` from
-the Chroma DCNN site's data. The typeface is Mona Sans, under the SIL Open Font
-License in `src/public/fonts/`.
+the Chroma DCNN site's data. The other four batches all align to
+January 2016. The two 2015 batches really drift by under half a minute, so the
+page draws their shift ten times larger and says so (`EXAGGERATE` in `ocean.js`).
+
+Both typefaces, Mona Sans and Wood Pixel, are under the SIL Open Font License in
+`src/public/fonts/`.
+
+A new project gets a plain fallback figure until it has a drawing in
+`figures.js` and a caption in `CAPTIONS` in `build.ts`.
 
 ## Working on the site
 

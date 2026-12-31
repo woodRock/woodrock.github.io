@@ -12,6 +12,7 @@
   <meta property="og:url" content="{{url}}/">
   <link rel="canonical" href="{{url}}/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/wood-pixel.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fish/snapper.webp" as="image">
   <link rel="stylesheet" href="/site.css">
@@ -81,14 +82,15 @@
       <div class="words">
         <h2>Then the clocks disagree</h2>
         <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS), which spreads a sample out over 45 minutes. The same compound can arrive minutes earlier or later from one batch to the next.</p>
-        <p class="aside">Fish oil runs from five batches, measured between August 2015 and July 2016.</p>
+        <p>Follow a dotted line: it joins the same compound in all five batches.</p>
+        <p class="aside">Real fish oil runs. The two 2015 batches drift by less than half a minute, so their shift is drawn ten times larger to make it visible.</p>
       </div>
     </section>
 
     <section class="scene" data-scene="aligned">
       <div class="words">
         <h2>So give them one clock</h2>
-        <p>Joint Align finds the same compounds in every batch, then fits one time warp per batch. The peaks slide into line, and samples measured months apart can be compared.</p>
+        <p>January 2016 becomes the shared clock. Joint Align matches compounds across every batch, then fits the other four to it together, stretching each one’s time until the peaks line up.</p>
         <p><a class="button" href="https://woodrock.github.io/joint-align/">See how Joint Align works</a></p>
       </div>
     </section>
@@ -108,19 +110,16 @@
       </div>
     </section>
 
-    <div class="sheet" id="sheet">
+    <div class="deep" data-scene="snow">
       <section class="statement wrap">
         <p>{{statement}}</p>
       </section>
 
       <section id="projects" class="wrap">
         <h2 class="reveal">Projects</h2>
-        <div class="features">
-          {{features}}
-        </div>
-        <ul class="projects">
+        <div class="projects">
           {{projects}}
-        </ul>
+        </div>
       </section>
 
       <section id="papers" class="wrap">

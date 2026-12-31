@@ -35,7 +35,6 @@ for (const button of $$(".copy")) {
   });
 }
 
-const sheet = $("#sheet");
 const title = $("h1");
 const statement = $(".statement p");
 const words = $$("span", statement);
@@ -43,8 +42,6 @@ const navLinks = $$(".bar nav a");
 const targets = navLinks.map((a) => $(a.hash));
 
 function furnish() {
-  const edge = sheet.getBoundingClientRect();
-  root.classList.toggle("on-sheet", edge.top < 40 && edge.bottom > 40);
   root.classList.toggle("moved", title.getBoundingClientRect().bottom < 40);
 
   const box = statement.getBoundingClientRect();
@@ -61,7 +58,14 @@ function furnish() {
 addEventListener("scroll", furnish, { passive: true });
 addEventListener("resize", furnish);
 furnish();
-startFigures($$("[data-figure]"), still);
+
+/** Fonts and figures move things as they load, so find the linked section again once they are in. */
+let touched = false;
+["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) => addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+const settle = () => document.fonts.ready.then(() => {
+  if (location.hash && !touched) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  root.classList.add("settled");
+});
 
 /* ---------- Species ---------- */
 
@@ -102,6 +106,8 @@ async function startOcean() {
     still,
   });
   root.classList.add("ocean");
+  settle();
+  startFigures($$("[data-figure]"), still);
   $(".picker").hidden = false;
   choose({}, null);
   $$("[data-pick]").forEach((b) => b.addEventListener("click", () => choose({ id: b.dataset.pick }, ocean)));
@@ -109,7 +115,7 @@ async function startOcean() {
 
   const scenes = $$("[data-scene]");
   const names = scenes.map((s) => s.dataset.scene);
-  const DEPTH = { snapper: 0, vapour: 0.35, spectrum: 0.85, columns: 0.95, drifted: 1, aligned: 0.9, species: 0.25, shoal: 0.12 };
+  const DEPTH = { snapper: 0, vapour: 0.35, spectrum: 0.85, columns: 0.95, drifted: 1, aligned: 0.95, species: 0.25, snow: 1, shoal: 0.12 };
   const overlay = $("#overlay");
   const layers = $$("[data-for]", overlay).map((element) => ({ element, names: element.dataset.for.split(" ") }));
 
@@ -131,6 +137,7 @@ async function startOcean() {
    */
   const box = (name, k) => {
     const a = ocean.aspect;
+    if (name === "snow") return { x: 0, y: 0, w: a, h: 1 };
     const isData = ["spectrum", "columns", "drifted", "aligned"].includes(name) || name.startsWith("chemistry");
     if (!upright.matches) {
       if (k === 0) {
@@ -144,6 +151,12 @@ async function startOcean() {
       if (name === "shoal") return { x: a * 0.32, y: 0.05, w: a * 0.62, h: 1 };
       if (isData) {
         const top = Math.min(0.6, 1 - 224 / ocean.height);
+        if (name === "drifted" || name === "aligned") {
+          // Leave a margin for the batch names between the words and the drawing.
+          const left = Math.max(innerWidth * 0.42, contents[k].getBoundingClientRect().right + 112);
+          const right = innerWidth * 0.94;
+          return { x: (left + right - innerWidth) / ocean.height, y: (top - 0.6) / 2, w: (right - left) / ocean.height, h: (top + 0.6) / 2 };
+        }
         return { x: a * 0.36, y: (top - 0.6) / 2, w: a * 0.52, h: (top + 0.6) / 2 };
       }
       return { x: a * 0.36, y: 0.04, w: Math.min(a * 0.53, 0.98), h: 1 };
@@ -169,6 +182,11 @@ async function startOcean() {
     if (isData) return { x, y: middle, w, h };
     // A fish is a little over half as tall as it is long.
     const size = Math.min(w, h / (name === "vapour" ? 0.8 : 0.58));
+    // Squarer windows leave little room above the words, but plenty to the right of them.
+    const roomy = (innerWidth * 0.6) / high;
+    if (k === 0 && innerWidth >= 700 && size < roomy) {
+      return { x: a * 0.94 - roomy, y: 1 - ((words.offsetTop + 28) * 2) / high + roomy * 0.58, w: roomy, h: 1 };
+    }
     return { x: k === 0 ? x + a * 0.05 : x, y: middle - (name === "vapour" ? h * 0.25 : 0), w: size, h: 1 };
   };
 
@@ -178,8 +196,6 @@ async function startOcean() {
     for (let i = 0; i < scenes.length - 1; i++) {
       const bottom = scenes[i].getBoundingClientRect().bottom;
       if (bottom >= h) return i;
-      // The sheet covers the last change, so finish it out of sight.
-      if (scenes[i + 1].dataset.scene === "shoal") return bottom > 0 ? i : i + 1;
       if (bottom > 0) return i + (h - bottom) / h;
     }
     return scenes.length - 1;
@@ -219,15 +235,11 @@ async function startOcean() {
   arrange();
   document.fonts.ready.then(() => { arrange(); wake(); });
 
-  const covered = () => {
-    const edge = sheet.getBoundingClientRect();
-    return edge.top <= 0 && edge.bottom >= innerHeight;
-  };
-
   function frame(now) {
-    const passed = Math.min(80, now - last);
+    // The first frame can be stamped a moment before it was asked for.
+    const passed = clamp(now - last, 0, 80);
     last = now;
-    if (document.hidden || covered()) { running = false; return; }
+    if (document.hidden) { running = false; return; }
     if (!still) clock += passed / 1000;
 
     // Two slow seconds in a row means this machine wants fewer points.
@@ -299,7 +311,7 @@ async function startOcean() {
   }
 
   wake = () => {
-    if (running || document.hidden || covered()) return;
+    if (running || document.hidden) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(frame);
@@ -320,4 +332,6 @@ async function startOcean() {
 startOcean().catch((error) => {
   console.warn("Showing the still version:", error);
   root.classList.add("no-ocean");
+  settle();
+  startFigures($$("[data-figure]"), still);
 });

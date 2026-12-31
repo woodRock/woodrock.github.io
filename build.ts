@@ -24,15 +24,22 @@ interface Project { id: string; title: string; href: string; tags: string[]; des
 interface Task { id: string; label: string; question: string; samples: string; standard: number; best: number; model: string }
 interface Species { id: string; name: string; latin: string; habitat: string; description: string; study: "reims" | "chromatography" }
 
-/** Projects with a moving figure, drawn by src/figures.js. The rest are listed below them. */
-const FEATURED: Record<string, string> = {
-  "fishy-business": "To learn from few samples, the model first practises on hidden ones: cover the rest of a spectrum, then predict what comes next.",
-  "joint-align": "Peaks from two batches are matched by compound. The links show where each one has to move.",
-  "chroma-dcnn": "The network reads a run minute by minute. On the right is the mass spectrum at each moment.",
+/** What each project's figure shows. Figures are drawn by src/figures.js; a project missing here gets a plain one. */
+const CAPTIONS: Record<string, string> = {
+  "fishy-business": "The model practises by covering the rest of a spectrum and guessing what comes next.",
+  "joint-align": "Four batches stretch together onto the clock of the fifth, in white.",
+  "chroma-dcnn": "Reading a snapper run from left to right. Each layer sees twice as far as the one below.",
+  "gpu-spooler": "Jobs leave the laptop for whichever GPU is free, and the logs come back.",
+  "taura": "A number in the paper, checked back through its table, result and run to a commit.",
+  "ruru": "Ruru the morepork, sorting the inbox. Good papers go on the shelf.",
+  "qsh": "Pipe in a folder of pictures, ask for fish, and only the fish come out.",
+  "cloudy-with-a-chance-of-git-pulls": "Only the part between the two markers is ever rewritten.",
+  "zero-slop": "In Zap mode, slop turns to ash as you scroll past it.",
+  "teaching-sand-to-dream": "Sand becomes silicon, and silicon starts to dream.",
 };
 
 /** Batches in src/public/signals.json, oldest first. */
-const BATCHES = ["Aug 2015", "Sep 2015", "Jan 2016", "Apr 2016", "Jul 2016"];
+const BATCHES = ["Aug 2015", "Sep 2015", "<b>Jan&nbsp;2016<br>shared clock</b>", "Apr 2016", "Jul 2016"];
 
 const CAREER = [
   { from: 2016, to: 2022, what: "BE (Hons), Software Engineering", where: "Victoria University of Wellington" },
@@ -96,20 +103,12 @@ function projectLinks(p: Project): string {
   ]).map(anchor).join(" ");
 }
 
-const renderFeature = (p: Project) => `<article class="feature reveal" id="${esc(p.id)}">
-            <figure><canvas data-figure="${esc(p.id)}" aria-hidden="true"></canvas><figcaption>${esc(FEATURED[p.id])}</figcaption></figure>
-            <div>
-              <h3>${anchor({ label: p.title, href: p.href })}</h3>
-              <p>${esc(p.description)}</p>
-              <p class="links">${projectLinks(p)}</p>
-            </div>
-          </article>`;
-
-const renderProject = (p: Project) => `<li class="reveal" id="${esc(p.id)}">
+const renderProject = (p: Project) => `<article class="reveal" id="${esc(p.id)}">
             <h3>${anchor({ label: p.title, href: p.href })}</h3>
+            <figure><div class="screen"><canvas data-figure="${esc(p.id)}" aria-hidden="true"></canvas></div>${p.id in CAPTIONS ? `<figcaption>${esc(CAPTIONS[p.id])}</figcaption>` : ""}</figure>
             <p>${esc(p.description)}</p>
             <p class="links">${projectLinks(p)}</p>
-          </li>`;
+          </article>`;
 
 function renderSpecies(s: Species): string {
   const study = STUDIES[s.study];
@@ -161,8 +160,7 @@ export async function build(): Promise<void> {
     species: species.map(renderSpecies).join("\n          "),
     species_buttons: species.map((s) => `<button type="button" data-pick="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join(""),
     statement: site.research.intro[1].split(" ").map((w) => `<span>${esc(w)}</span>`).join(" "),
-    features: Object.keys(FEATURED).flatMap((id) => projects.filter((p) => p.id === id)).map(renderFeature).join("\n          "),
-    projects: projects.filter((p) => !(p.id in FEATURED)).map(renderProject).join("\n          "),
+    projects: projects.map(renderProject).join("\n          "),
     publications: publications.map(renderPublication).join("\n          "),
     about: site.about.map((p) => `<p>${inline(p)}</p>`).join("\n          "),
     career: CAREER.map((c) => {

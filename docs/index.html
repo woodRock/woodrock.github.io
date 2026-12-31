@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://woodrock.github.io/">
   <link rel="canonical" href="https://woodrock.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/wood-pixel.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fish/snapper.webp" as="image">
   <link rel="stylesheet" href="/site.css">
@@ -81,14 +82,15 @@
       <div class="words">
         <h2>Then the clocks disagree</h2>
         <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS), which spreads a sample out over 45 minutes. The same compound can arrive minutes earlier or later from one batch to the next.</p>
-        <p class="aside">Fish oil runs from five batches, measured between August 2015 and July 2016.</p>
+        <p>Follow a dotted line: it joins the same compound in all five batches.</p>
+        <p class="aside">Real fish oil runs. The two 2015 batches drift by less than half a minute, so their shift is drawn ten times larger to make it visible.</p>
       </div>
     </section>
 
     <section class="scene" data-scene="aligned">
       <div class="words">
         <h2>So give them one clock</h2>
-        <p>Joint Align finds the same compounds in every batch, then fits one time warp per batch. The peaks slide into line, and samples measured months apart can be compared.</p>
+        <p>January 2016 becomes the shared clock. Joint Align matches compounds across every batch, then fits the other four to it together, stretching each one’s time until the peaks line up.</p>
         <p><a class="button" href="https://woodrock.github.io/joint-align/">See how Joint Align works</a></p>
       </div>
     </section>
@@ -149,76 +151,75 @@
       </div>
     </section>
 
-    <div class="sheet" id="sheet">
+    <div class="deep" data-scene="snow">
       <section class="statement wrap">
         <p><span>My</span> <span>current</span> <span>work</span> <span>at</span> <span>Te</span> <span>Herenga</span> <span>Waka</span> <span>explores</span> <span>how</span> <span>to</span> <span>verify</span> <span>seafood</span> <span>labels</span> <span>with</span> <span>gas</span> <span>chromatography–mass</span> <span>spectrometry</span> <span>(GC–MS).</span> <span>Kaitiakitanga</span> <span>guides</span> <span>this</span> <span>work</span> <span>and</span> <span>my</span> <span>interest</span> <span>in</span> <span>protecting</span> <span>marine</span> <span>resources</span> <span>from</span> <span>illegal,</span> <span>unreported</span> <span>and</span> <span>unregulated</span> <span>fishing.</span></p>
       </section>
 
       <section id="projects" class="wrap">
         <h2 class="reveal">Projects</h2>
-        <div class="features">
-          <article class="feature reveal" id="fishy-business">
-            <figure><canvas data-figure="fishy-business" aria-hidden="true"></canvas><figcaption>To learn from few samples, the model first practises on hidden ones: cover the rest of a spectrum, then predict what comes next.</figcaption></figure>
-            <div>
-              <h3><a href="https://github.com/woodRock/fishy-business">Fishy Business</a></h3>
-              <p>Code for my PhD thesis: transformers, mixture-of-experts and contrastive learning for species, body part, contamination and batch classification from REIMS spectra.</p>
-              <p class="links"><a href="https://github.com/woodRock/fishy-business">Source</a> <a href="https://fishy-business.readthedocs.io/en/latest/">Docs</a></p>
-            </div>
+        <div class="projects">
+          <article class="reveal" id="fishy-business">
+            <h3><a href="https://github.com/woodRock/fishy-business">Fishy Business</a></h3>
+            <figure><div class="screen"><canvas data-figure="fishy-business" aria-hidden="true"></canvas></div><figcaption>The model practises by covering the rest of a spectrum and guessing what comes next.</figcaption></figure>
+            <p>Code for my PhD thesis: transformers, mixture-of-experts and contrastive learning for species, body part, contamination and batch classification from REIMS spectra.</p>
+            <p class="links"><a href="https://github.com/woodRock/fishy-business">Source</a> <a href="https://fishy-business.readthedocs.io/en/latest/">Docs</a></p>
           </article>
-          <article class="feature reveal" id="joint-align">
-            <figure><canvas data-figure="joint-align" aria-hidden="true"></canvas><figcaption>Peaks from two batches are matched by compound. The links show where each one has to move.</figcaption></figure>
-            <div>
-              <h3><a href="https://woodrock.github.io/joint-align/">Joint Align</a></h3>
-              <p>A Python package for joint retention-time alignment of GC-MS chromatograms across many batches: match peaks by compound, fit one monotone time warp per batch and bring every run into a shared time frame. Plugs into align-bench, with a neural variant in PyTorch.</p>
-              <p class="links"><a href="https://woodrock.github.io/joint-align/">Website</a> <a href="https://github.com/woodRock/joint-align">Source</a></p>
-            </div>
+          <article class="reveal" id="joint-align">
+            <h3><a href="https://woodrock.github.io/joint-align/">Joint Align</a></h3>
+            <figure><div class="screen"><canvas data-figure="joint-align" aria-hidden="true"></canvas></div><figcaption>Four batches stretch together onto the clock of the fifth, in white.</figcaption></figure>
+            <p>A Python package for joint retention-time alignment of GC-MS chromatograms across many batches: match peaks by compound, fit one monotone time warp per batch and bring every run into a shared time frame. Plugs into align-bench, with a neural variant in PyTorch.</p>
+            <p class="links"><a href="https://woodrock.github.io/joint-align/">Website</a> <a href="https://github.com/woodRock/joint-align">Source</a></p>
           </article>
-          <article class="feature reveal" id="chroma-dcnn">
-            <figure><canvas data-figure="chroma-dcnn" aria-hidden="true"></canvas><figcaption>The network reads a run minute by minute. On the right is the mass spectrum at each moment.</figcaption></figure>
-            <div>
-              <h3><a href="https://woodrock.github.io/chroma-dcnn/">Chroma DCNN</a></h3>
-              <p>Identifying Snapper, Gurnard, Tarakihi and Blue Cod from GC-MS lipid profiles with a 1D dilated CNN, pretrained without labels on MoNA and MassBank reference spectra.</p>
-              <p class="links"><a href="https://woodrock.github.io/chroma-dcnn/">Website</a> <a href="https://github.com/woodRock/chroma-dcnn">Source</a></p>
-            </div>
+          <article class="reveal" id="chroma-dcnn">
+            <h3><a href="https://woodrock.github.io/chroma-dcnn/">Chroma DCNN</a></h3>
+            <figure><div class="screen"><canvas data-figure="chroma-dcnn" aria-hidden="true"></canvas></div><figcaption>Reading a snapper run from left to right. Each layer sees twice as far as the one below.</figcaption></figure>
+            <p>Identifying Snapper, Gurnard, Tarakihi and Blue Cod from GC-MS lipid profiles with a 1D dilated CNN, pretrained without labels on MoNA and MassBank reference spectra.</p>
+            <p class="links"><a href="https://woodrock.github.io/chroma-dcnn/">Website</a> <a href="https://github.com/woodRock/chroma-dcnn">Source</a></p>
           </article>
-        </div>
-        <ul class="projects">
-          <li class="reveal" id="gpu-spooler">
+          <article class="reveal" id="gpu-spooler">
             <h3><a href="https://github.com/woodRock/gpu-spooler">GPU Spooler</a></h3>
+            <figure><div class="screen"><canvas data-figure="gpu-spooler" aria-hidden="true"></canvas></div><figcaption>Jobs leave the laptop for whichever GPU is free, and the logs come back.</figcaption></figure>
             <p>Queue GPU jobs from your laptop onto SSH-reachable servers. A daemon finds free GPUs, runs jobs detached and streams the logs back. Set up out of the box for the VUW ECS cluster.</p>
             <p class="links"><a href="https://github.com/woodRock/gpu-spooler">Source</a></p>
-          </li>
-          <li class="reveal" id="taura">
+          </article>
+          <article class="reveal" id="taura">
             <h3><a href="https://github.com/woodRock/taura">Taura</a></h3>
+            <figure><div class="screen"><canvas data-figure="taura" aria-hidden="true"></canvas></div><figcaption>A number in the paper, checked back through its table, result and run to a commit.</figcaption></figure>
             <p>A plain-text provenance ledger that links every number, table and figure in a paper back through a checked chain: artifact, result, run, then commit, config and data version. A convention, a CLI and agent rules, not an experiment tracker.</p>
             <p class="links"><a href="https://github.com/woodRock/taura">Source</a></p>
-          </li>
-          <li class="reveal" id="ruru">
+          </article>
+          <article class="reveal" id="ruru">
             <h3><a href="https://github.com/woodRock/ruru">Ruru</a></h3>
+            <figure><div class="screen"><canvas data-figure="ruru" aria-hidden="true"></canvas></div><figcaption>Ruru the morepork, sorting the inbox. Good papers go on the shelf.</figcaption></figure>
             <p>A local, plain-text literature library. Papers arrive from arXiv, OpenAlex, Crossref and journal feeds, get triaged like email, live as Markdown in git and flow into each paper's .bib. Agents use the same CLI I do.</p>
             <p class="links"><a href="https://github.com/woodRock/ruru">Source</a></p>
-          </li>
-          <li class="reveal" id="qsh">
+          </article>
+          <article class="reveal" id="qsh">
             <h3><a href="https://github.com/woodRock/qsh">qsh</a></h3>
+            <figure><div class="screen"><canvas data-figure="qsh" aria-hidden="true"></canvas></div><figcaption>Pipe in a folder of pictures, ask for fish, and only the fish come out.</figcaption></figure>
             <p>A local-first, privacy-focused CLI that brings vision and semantic understanding to the Unix pipe, powered by a 0.8B Qwen model and Rust.</p>
             <p class="links"><a href="https://github.com/woodRock/qsh">Source</a></p>
-          </li>
-          <li class="reveal" id="cloudy-with-a-chance-of-git-pulls">
+          </article>
+          <article class="reveal" id="cloudy-with-a-chance-of-git-pulls">
             <h3><a href="https://github.com/woodRock/expert-chainsaw">Cloudy with a Chance of Git Pulls</a></h3>
+            <figure><div class="screen"><canvas data-figure="cloudy-with-a-chance-of-git-pulls" aria-hidden="true"></canvas></div><figcaption>Only the part between the two markers is ever rewritten.</figcaption></figure>
             <p>A GitHub Action that writes the local weather forecast into a README every 30 minutes, between hidden markers so nothing else is touched. Written up on HackerNoon.</p>
             <p class="links"><a href="https://github.com/woodRock/expert-chainsaw">Source</a> <a href="https://hackernoon.com/cloudy-with-a-chance-of-git-pulls-automated-weather-forecasts-with-github-actions-vt4c331a">Article</a></p>
-          </li>
-          <li class="reveal" id="zero-slop">
+          </article>
+          <article class="reveal" id="zero-slop">
             <h3><a href="https://woodrock.github.io/zero-slop/">ZeroSlop</a></h3>
+            <figure><div class="screen"><canvas data-figure="zero-slop" aria-hidden="true"></canvas></div><figcaption>In Zap mode, slop turns to ash as you scroll past it.</figcaption></figure>
             <p>A Chrome extension that flags AI-generated and engagement-farmed posts on X, with local heuristics for extraction hooks and a reporting workflow for bot networks.</p>
             <p class="links"><a href="https://woodrock.github.io/zero-slop/">Website</a> <a href="https://github.com/woodRock/zero-slop">Source</a></p>
-          </li>
-          <li class="reveal" id="teaching-sand-to-dream">
+          </article>
+          <article class="reveal" id="teaching-sand-to-dream">
             <h3><a href="https://woodrock.github.io/teaching-sand-to-dream/">Teaching Sand to Dream</a></h3>
+            <figure><div class="screen"><canvas data-figure="teaching-sand-to-dream" aria-hidden="true"></canvas></div><figcaption>Sand becomes silicon, and silicon starts to dream.</figcaption></figure>
             <p>Website for my book on how humans taught sand to dream, from Alan Turing to ChatGPT, told without equations for curious non-experts.</p>
             <p class="links"><a href="https://woodrock.github.io/teaching-sand-to-dream/">Website</a> <a href="https://github.com/woodRock/teaching-sand-to-dream">Source</a></p>
-          </li>
-        </ul>
+          </article>
+        </div>
       </section>
 
       <section id="papers" class="wrap">
@@ -302,7 +303,7 @@
   <div class="overlay" id="overlay" aria-hidden="true">
     <div class="axis" data-for="spectrum"><span style="left:0">77</span><span style="left:25%">308</span><span style="left:50%">538</span><span style="left:75%">769</span><span style="left:100%">999</span><em>mass-to-charge ratio</em></div>
     <div class="bars" data-for="columns"><div style="--best:100%;--standard:96.39%"><b data-count="100">100%</b><i>96%</i><span>Species</span></div><div style="--best:74.13%;--standard:51.17%"><b data-count="74">74%</b><i>51%</i><span>Body part</span></div><div style="--best:49.1%;--standard:26.43%"><b data-count="49">49%</b><i>26%</i><span>Oil level</span></div><div style="--best:91.97%;--standard:79.96%"><b data-count="92">92%</b><i>80%</i><span>Mixture</span></div><div style="--best:70.8%;--standard:53.19%"><b data-count="71">71%</b><i>53%</i><span>Batch</span></div></div>
-    <div class="batches" data-for="drifted aligned"><span>Aug 2015</span><span>Sep 2015</span><span>Jan 2016</span><span>Apr 2016</span><span>Jul 2016</span><div class="axis"><span style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span style="left:100%">45</span><em>minutes</em></div></div>
+    <div class="batches" data-for="drifted aligned"><span>Aug 2015</span><span>Sep 2015</span><span><b>Jan&nbsp;2016<br>shared clock</b></span><span>Apr 2016</span><span>Jul 2016</span><div class="axis"><span style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span style="left:100%">45</span><em>minutes</em></div></div>
     <div class="axis" data-for="chemistry"><span style="left:0">5</span><span style="left:25%">15</span><span style="left:50%">25</span><span style="left:75%">35</span><span style="left:100%">45</span><em>minutes, with heavier ions higher up</em></div>
   </div>
   <script type="application/json" id="tasks">[{"standard":96.39,"best":100},{"standard":51.17,"best":74.13},{"standard":26.43,"best":49.1},{"standard":79.96,"best":91.97},{"standard":53.19,"best":70.8}]</script>

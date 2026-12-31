@@ -1,6 +1,7 @@
 /**
  * The moving picture behind the page: one cloud of points that takes a
- * different shape in each scene, and the water it hangs in.
+ * different shape in each scene, and the water it hangs in. Both are drawn on
+ * the same coarse grid with the same dither, so they read as one pixel picture.
  *
  * Shapes live in a unit box (x and y from -1 to 1). Where that box sits on the
  * screen is decided per scene, so the same shape works at any window size.
@@ -28,7 +29,15 @@ const GOLD = hex(0xffd9a0);
 const FOAM = hex(0xe6fbf8);
 const BLUE = hex(0x4f9fc4);
 const DEEP = hex(0x1d5a78);
-const BATCHES = [0xff8f66, 0xb79cff, 0x5fd3b0, 0x63b3ff, 0xffc857].map(hex);
+/** By date. The third batch, January 2016, is the reference: the shared clock. */
+const BATCHES = [0xff8f66, 0xb79cff, 0xe6fbf8, 0x63b3ff, 0xffc857].map(hex);
+/**
+ * The 2015 batches sit within half a minute of the reference, too little to see
+ * at this scale, so their drift is drawn ten times larger. The page says so.
+ */
+const EXAGGERATE = [10, 10, 1, 1, 1];
+/** Compounds found in every batch, in bins of 0.225 minutes on the shared clock. */
+const COMPOUNDS = [48, 86, 129, 178];
 
 /** Pick an index with probability proportional to its weight. */
 function sampler(weights) {
@@ -169,7 +178,7 @@ const spectrum = (count, heights) => {
     const i = pick(next());
     const y = next() * (heights[i] + 0.004);
     const colour = y < 0.08 ? mixColour(DEEP, BLUE, y / 0.08) : mixColour(BLUE, FOAM, Math.min(1, (y - 0.08) / 0.4));
-    return [((i + next() * 0.7) / heights.length) * 2 - 1, y * 2 - 1, (next() - 0.5) * 0.05, 0, ...colour, 0];
+    return [((i + next() * 0.4) / heights.length) * 2 - 1, y * 2 - 1, (next() - 0.5) * 0.05, 0, ...colour, 0];
   });
 };
 
@@ -192,25 +201,48 @@ const columns = (count, tasks) => {
   });
 };
 
-/** Five batches of chromatograms, on their own clocks or on a shared one. */
+/** Five batches of chromatograms, each on its own clock or all on the reference's. */
 const ridges = (count, batches, aligned) => {
   const next = random(5);
   const bins = 200;
+  const drawn = batches.map(({ runs, drift, start }, k) => {
+    const shared = drift.map((d, i) => i + d);
+    const own = drift.map((d, i) => i - (EXAGGERATE[k] - 1) * d);
+    const time = aligned ? shared : own;
+    // Where each compound shows up in this batch.
+    const marks = COMPOUNDS.map((compound) => {
+      const i = shared.findIndex((t) => t >= compound);
+      return time[i] + (time[i] - time[i - 1]) * (compound - shared[i]);
+    });
+    return { runs, start, time, shared, marks };
+  });
+  const across = (t) => (t / bins) * 2 - 1;
+  const base = (k) => 1 - (k + 1) * (2 / batches.length);
+  const placed = batches.map(() => 0);
   return shape(count, () => {
+    // Dotted lines join the same compound from batch to batch.
+    if (next() < 0.05) {
+      const c = (next() * COMPOUNDS.length) | 0;
+      const step = ((next() * 65) | 0) / 65;
+      const row = Math.min(3.999, step * 4);
+      const k = row | 0;
+      const x = mix(drawn[k].marks[c], drawn[k + 1].marks[c], row - k);
+      return [across(x), base(0) + 0.2 - row * 0.4, 0.03, 0, ...GOLD, 0];
+    }
     const k = (next() * batches.length) | 0;
-    const { runs, drift, start } = batches[k];
+    const { runs, start, time, shared } = drawn[k];
     const run = runs[(next() * runs.length) | 0];
-    const at = start + next() * (bins - 1 - start);
+    // Low-discrepancy steps fill the area evenly, without holes.
+    const n = placed[k]++;
+    const at = start + ((n * 0.7548776662) % 1) * (bins - 1 - start);
     const i = Math.min(bins - 2, at | 0);
     const height = mix(run[i], run[i + 1], at - i);
-    const line = next() < 0.72;
-    const y = line ? height + (next() - 0.5) * 0.012 : height * next();
-    const time = aligned ? at + mix(drift[i], drift[i + 1], at - i) : at;
-    const colour = line ? BATCHES[k] : BATCHES[k].map((c) => c * 0.58);
-    const base = 1 - (k + 1) * (2 / batches.length);
-    // Runs that slide past the end of the shared clock drop back out of sight.
-    const lost = time > bins ? -3 : 0;
-    return [(time / bins) * 2 - 1, base + y * 0.5, line ? 0.01 : 0, 0, ...colour.map((c) => (lost ? 0 : c)), lost ? -1 : 0];
+    const line = next() < 0.4;
+    const y = line ? height + (next() - 0.5) * 0.012 : height * ((n * 0.5698402909) % 1);
+    // Runs that slide past the end of the shared clock drop out of sight.
+    const lost = aligned && shared[i] > bins - 1;
+    const colour = BATCHES[k].map((c) => (line ? c : c * 0.5));
+    return [across(mix(time[i], time[i + 1], at - i)), base(k) + y * 0.5, line ? 0.01 : 0, 0, ...colour, lost ? -1 : 0];
   });
 };
 
@@ -245,6 +277,17 @@ const shoal = (count, plate) => {
   });
 };
 
+/** Plankton for the long read: a few specks sinking, the rest out of sight. */
+const SPECKS = 110;
+const snow = (count) => {
+  const next = random(21);
+  return shape(count, (i) => {
+    const near = next();
+    const colour = DEEP.map((c) => c * (0.55 + near * 0.55)); // faint, so they never pass for punctuation
+    return [next() * 2 - 1, next() * 2 - 1, (near - 0.5) * 0.4, 0, ...colour, i < SPECKS ? 2 : -1];
+  });
+};
+
 const scatter = (count) => {
   const next = random(8);
   return shape(count, () => [(next() - 0.5) * 5, (next() - 0.5) * 3, (next() - 0.5) * 3, 0, ...BLUE.map((c) => c * 0.4), 0]);
@@ -272,7 +315,10 @@ vec3 settle(vec4 p, float mist, vec3 scale, vec3 centre, vec3 turn, out float sh
   shown = 1.;
   q.z += p.w * sin(time * 2.7 - q.x * turn.z);
   q.y += p.w * .16 * sin(time * 2.7 - q.x * turn.z + 1.2);
-  if (mist > .5) {
+  if (mist > 1.5) {
+    q.y = mod(q.y + 1. - time * (.012 + .03 * seed.y), 2.) - 1.;
+    q.x += .02 * sin(time * .4 + seed.z * 6.3);
+  } else if (mist > .5) {
     float life = fract(seed.x + time * (.09 + .05 * seed.y));
     float spread = life * life;
     q.y += life * 1.25;
@@ -310,7 +356,7 @@ void main() {
   float depth = 4.2 / (4.2 - p.z);
   gl_Position = vec4(p.x * depth / aspect, p.y * depth, -p.z * .1, 1.);
   float size = mix(sizes.x, sizes.y, t);
-  gl_PointSize = size * depth * (.8 + .4 * seed.w) * (1. + air * .25);
+  gl_PointSize = max(1., size * depth * (.85 + .3 * seed.w));
 
   // Light through moving water, on anything that swims.
   float body = mix(step(.0001, aPos.w), step(.0001, bPos.w), t);
@@ -321,16 +367,24 @@ void main() {
   alpha = mix(shownA, shownB, t) * fade;
 }`;
 
+/** An ordered dither: the texture every shade on the page is built from. */
+const DITHER = `
+float dither(vec2 at) {
+  ivec2 p = ivec2(at) & 3;
+  int m = p.x ^ p.y;
+  return (float((m & 1) * 8 + (p.y & 1) * 4 + (m & 2) * 1 + ((p.y & 2) >> 1)) + .5) / 16.;
+}`;
+
 const POINT_FRAGMENT = `#version 300 es
-precision mediump float;
+precision highp float;
 in vec3 colour;
 in float alpha;
 out vec4 result;
+${DITHER}
 void main() {
-  float r = length(gl_PointCoord - .5) * 2.;
-  float a = smoothstep(1., .55, r) * alpha;
-  if (a < .04) discard;
-  result = vec4(colour * a, a);
+  float d = dither(gl_FragCoord.xy);
+  if (alpha < d) discard;
+  result = vec4(floor(clamp(colour, 0., 1.) * 9. + mix(.25, .75, d)) / 9., 1.);
 }`;
 
 const WATER_VERTEX = `#version 300 es
@@ -341,38 +395,39 @@ precision highp float;
 uniform vec2 resolution;
 uniform float time, depth;
 out vec4 result;
+${DITHER}
 float hash(vec2 p) { vec3 q = fract(p.xyx * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
 }
+// Six flat colours, from the dark below to the light above.
+vec3 ramp(float step, float dark) {
+  vec3 shallow[6] = vec3[6](vec3(.012,.122,.200), vec3(.016,.184,.275), vec3(.020,.271,.361), vec3(.039,.388,.463), vec3(.114,.553,.600), vec3(.514,.886,.847));
+  vec3 deep[6] = vec3[6](vec3(.012,.047,.086), vec3(.014,.071,.118), vec3(.020,.106,.161), vec3(.031,.153,.216), vec3(.055,.227,.298), vec3(.180,.420,.480));
+  int i = int(clamp(step, 0., 5.));
+  return mix(shallow[i], deep[i], dark);
+}
 void main() {
   vec2 uv = gl_FragCoord.xy / resolution;
   vec2 p = vec2((uv.x - .5) * resolution.x / resolution.y, uv.y);
   float dark = clamp(depth, 0., 1.);
-
-  vec3 top = mix(vec3(.035, .40, .49), vec3(.02, .115, .175), dark);
-  vec3 low = mix(vec3(.008, .13, .21), vec3(.006, .03, .056), dark);
-  vec3 c = mix(low, top, pow(uv.y, mix(1.25, 2., dark)));
+  float light = pow(uv.y, mix(1.2, 1.7, dark)) * mix(.56, .42, dark);
 
   // Shafts fan out from a sun just above the top edge.
-  vec2 sun = vec2(.42, 1.28);
-  vec2 d = p - sun;
+  vec2 d = p - vec2(.42, 1.28);
   float angle = atan(d.x, -d.y);
   float beams = noise(vec2(angle * 9. + 3., time * .11)) * .6 + noise(vec2(angle * 24., time * .17 + 9.)) * .4;
-  float reach = exp(-length(d) * mix(1.05, 1.9, dark));
-  c += vec3(.62, .95, .86) * pow(beams, 2.4) * reach * mix(.92, .5, dark);
-  c += vec3(.55, .8, .68) * exp(-dot(d, d) * 3.2) * mix(.34, .12, dark);
+  light += pow(beams, 2.2) * exp(-length(d) * mix(.95, 1.5, dark)) * mix(1.05, .7, dark);
 
   // The underside of the surface.
   float skin = smoothstep(.8, 1.02, uv.y) * (1. - dark);
   vec2 s = vec2(p.x * 5., (1.06 - uv.y) * 38.) + vec2(time * .12, time * .3);
   float ripple = noise(s + noise(s * .6 + time * .2) * 1.8);
-  c += vec3(.75, 1., .93) * pow(1. - abs(ripple - .5) * 2., 7.) * skin * .42;
+  light += pow(1. - abs(ripple - .5) * 2., 6.) * skin * .6;
 
-  c += (hash(gl_FragCoord.xy + fract(time)) - .5) / 160.;
-  result = vec4(c, 1.);
+  result = vec4(ramp(light * 5. + dither(gl_FragCoord.xy) - .5 + .25, dark), 1.);
 }`;
 
 function program(gl, vertex, fragment) {
@@ -396,20 +451,17 @@ function program(gl, vertex, fragment) {
 
 export async function createOcean({ water, points, tasks, still }) {
   const waterGl = water.getContext("webgl2", { alpha: false, antialias: false });
-  const gl = points.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
+  const gl = points.getContext("webgl2", { alpha: true, antialias: false });
   if (!waterGl || !gl) throw new Error("WebGL 2 is not available");
 
   const small = Math.min(innerWidth, innerHeight) < 600;
   const total = small ? 44000 : 130000;
   let drawn = total;
-  let sharpness = Math.min(devicePixelRatio || 1, 2);
 
   const sea = program(waterGl, WATER_VERTEX, WATER_FRAGMENT);
   waterGl.bindVertexArray(waterGl.createVertexArray());
   const cloud = program(gl, POINT_VERTEX, POINT_FRAGMENT);
   gl.enable(gl.DEPTH_TEST);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const next = random(77);
   const seeds = gl.createBuffer();
@@ -442,6 +494,7 @@ export async function createOcean({ water, points, tasks, still }) {
 
   const signals = fetch("/signals.json").then((r) => r.json());
   store("scatter", scatter(total));
+  store("snow", snow(total));
   store("snapper", fish(total, await plate("snapper")));
 
   const TINTS = { snapper: 0xff8a66, gurnard: 0xff6d4a, tarakihi: 0x8fd0e8, "blue-cod": 0x5a9bff };
@@ -465,20 +518,26 @@ export async function createOcean({ water, points, tasks, still }) {
     return pending.get(name);
   };
 
-  let [width, height, aspect] = [1, 1, 1];
+  // One cell of the grid covers `cell` CSS pixels. The page's own pixels match it.
+  let [cell, cols, rows] = [3, 1, 1];
   const resize = () => {
-    width = points.clientWidth;
-    height = points.clientHeight;
-    aspect = width / height;
-    points.width = Math.round(width * sharpness);
-    points.height = Math.round(height * sharpness);
-    water.width = Math.round(width * 0.6);
-    water.height = Math.round(height * 0.6);
+    const page = document.documentElement;
+    water.style.height = ""; // back to the stylesheet's height, to measure it
+    const [width, height] = [page.clientWidth, water.offsetHeight];
+    cell = Math.min(6, Math.max(2, Math.round(Math.sqrt(width * innerHeight) / 380)));
+    [cols, rows] = [Math.ceil(width / cell), Math.ceil(height / cell)];
+    for (const canvas of [water, points]) {
+      canvas.width = cols;
+      canvas.height = rows;
+      canvas.style.width = `${cols * cell}px`;
+      canvas.style.height = `${rows * cell}px`;
+    }
+    page.style.setProperty("--px", `${cell}px`);
   };
   resize();
 
   const pointer = { x: 0, y: 0, strength: 0, target: 0, tx: 0, ty: 0 };
-  const isFish = (name) => !["scatter", "spectrum", "columns", "drifted", "aligned"].includes(name) && !name.startsWith("chemistry:");
+  const isFish = (name) => !["scatter", "snow", "spectrum", "columns", "drifted", "aligned"].includes(name) && !name.startsWith("chemistry:");
 
   /** Size, position and pose of a shape. `box` is in half-window-heights. */
   const pose = (name, box, clock) => {
@@ -487,10 +546,8 @@ export async function createOcean({ water, points, tasks, still }) {
     const yaw = name === "shoal" ? 0.3 : alive ? 0.34 + Math.sin(clock * 0.45) * 0.13 + pointer.x * 0.16 : 0;
     const pitch = alive ? Math.sin(clock * 0.6) * 0.03 - pointer.y * 0.07 : 0;
     const bob = alive ? Math.sin(clock * 0.8) * 0.016 : 0;
-    // Points grow with the fish so its skin stays closed; data keeps a fine grain.
-    const grain = alive && name !== "shoal"
-      ? (box.w * height * sharpness * 2.05) / Math.sqrt(drawn)
-      : Math.max(1.6, (name === "shoal" ? 0.0036 : 0.0038) * height * sharpness) * Math.sqrt(total / drawn);
+    // Points grow with the fish so its skin stays closed; data is one cell fine.
+    const grain = alive && name !== "shoal" ? (box.w * rows * 2.3) / Math.sqrt(drawn) : name === "columns" ? 1.5 : 1;
     return { scale, centre: [box.x, box.y + bob, 0], turn: [yaw, pitch, name === "shoal" ? 24 : 2.7], grain };
   };
 
@@ -501,15 +558,16 @@ export async function createOcean({ water, points, tasks, still }) {
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     pointer.strength += (pointer.target - pointer.strength) * 0.06;
 
-    waterGl.viewport(0, 0, water.width, water.height);
+    waterGl.viewport(0, 0, cols, rows);
     waterGl.useProgram(sea.linked);
-    waterGl.uniform2f(sea.uniforms.resolution, water.width, water.height);
-    waterGl.uniform1f(sea.uniforms.time, clock);
+    waterGl.uniform2f(sea.uniforms.resolution, cols, rows);
+    // The water moves twelve frames a second, like the drawings it borrows from.
+    waterGl.uniform1f(sea.uniforms.time, Math.floor(clock * 12) / 12);
     waterGl.uniform1f(sea.uniforms.depth, depth);
     waterGl.drawArrays(waterGl.TRIANGLES, 0, 3);
 
     const [a, b, u] = [pose(from, boxFrom, clock), pose(to, boxTo, clock), cloud.uniforms];
-    gl.viewport(0, 0, points.width, points.height);
+    gl.viewport(0, 0, cols, rows);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(cloud.linked);
     gl.bindVertexArray(vao);
@@ -519,8 +577,8 @@ export async function createOcean({ water, points, tasks, still }) {
     gl.uniform1f(u.time, clock);
     gl.uniform1f(u.morph, amount);
     gl.uniform1f(u.swirl, still || sliding || calm ? 0 : 1);
-    gl.uniform1f(u.stagger, sliding ? 0.25 : 0.8);
-    gl.uniform1f(u.aspect, aspect);
+    gl.uniform1f(u.stagger, sliding ? 0 : 0.8);
+    gl.uniform1f(u.aspect, cols / rows);
     gl.uniform1f(u.fade, fade);
     gl.uniform3fv(u.aScale, a.scale);
     gl.uniform3fv(u.bScale, b.scale);
@@ -529,8 +587,8 @@ export async function createOcean({ water, points, tasks, still }) {
     gl.uniform3fv(u.aTurn, a.turn);
     gl.uniform3fv(u.bTurn, b.turn);
     gl.uniform2f(u.sizes, a.grain, b.grain);
-    gl.uniform3f(u.pointer, pointer.x * aspect, pointer.y, pointer.strength * mix(+isFish(from), +isFish(to), amount));
-    gl.drawArrays(gl.POINTS, 0, drawn);
+    gl.uniform3f(u.pointer, (pointer.x * cols) / rows, pointer.y, pointer.strength * mix(+isFish(from), +isFish(to), amount));
+    gl.drawArrays(gl.POINTS, 0, from === "snow" && to === "snow" ? SPECKS : drawn);
   }
 
   return {
@@ -539,16 +597,14 @@ export async function createOcean({ water, points, tasks, still }) {
     ready,
     has: (name) => buffers.has(name),
     signals,
-    get aspect() { return aspect; },
-    get height() { return height; },
+    get aspect() { return cols / rows; },
+    get height() { return rows * cell; },
     point(x, y) { pointer.tx = x; pointer.ty = y; pointer.target = 1; },
     unpoint() { pointer.target = 0; },
     /** Trade detail for smoothness on slower machines. */
     lighten() {
       if (drawn <= total * 0.35) return false;
       drawn = Math.round(drawn * 0.72);
-      sharpness = Math.max(1, sharpness * 0.85);
-      resize();
       return true;
     },
   };
