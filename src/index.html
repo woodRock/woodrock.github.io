@@ -2,112 +2,158 @@
 <html lang="en-NZ">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{name}}, AI for reading fish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{name}} · AI that reads fish</title>
   <meta name="description" content="{{description}}">
-  <meta name="theme-color" content="#f4b5a6">
+  <meta name="theme-color" content="#06303f">
   <meta property="og:title" content="{{name}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{url}}/">
   <link rel="canonical" href="{{url}}/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fish/snapper.webp" as="image">
   <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/site.js"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="/site.js" onerror="document.documentElement.classList.replace('js', 'no-ocean')"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <canvas id="water" aria-hidden="true"></canvas>
 
-  <div class="hero">
-    <header>
-      <a class="name" href="/">{{name}}</a>
-      <nav aria-label="Main">
-        <a href="#questions">Research</a>
-        <a href="#papers">Papers</a>
-        <a href="#software">Software</a>
-        <a href="#about">About</a>
-        <a href="mailto:{{email}}">Email</a>
-      </nav>
-    </header>
+  <header class="bar">
+    <a class="mark" href="#top">{{name}}</a>
+    <nav aria-label="Main">
+      <a href="#story">Research</a>
+      <a href="#species">Species</a>
+      <a href="#projects">Projects</a>
+      <a href="#papers">Papers</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 
-    <div class="trace" id="trace">
-      <svg viewBox="0 0 {{trace_end}} 100" preserveAspectRatio="none" role="img" aria-label="Gas chromatogram of snapper skin: a flat line broken by a few tall, narrow peaks, most of them near the start.">
-        <path d="{{trace}}"/>
-      </svg>
-      <div class="pitch">
-        <h1>This is a snapper.</h1>
-        <p>More precisely, it’s the fatty acids in a snapper’s skin. Turn a fish into oil or meal and its fins and markings are gone, but its chemistry can still give it away.</p>
-        <p>I’m Jesse Wood. I train AI to read that chemistry, so a seafood label can be checked against what’s in the packet.</p>
-      </div>
-      <output class="readout" hidden></output>
-    </div>
-    <p class="source"><span>Gas chromatogram, redrawn from Figure 1 of <a href="#wood2022automated">Automated Fish Classification</a></span><span>Time →</span></p>
-  </div>
-
-  <main id="main">
-    <section id="questions" class="wrap">
-      <div class="intro">
-        <h2>Five questions to ask a fish</h2>
+  <main>
+    <section class="hero" id="top" data-scene="snapper">
+      <h1 aria-label="{{name}}">{{name_letters}}</h1>
+      <div class="hero-foot">
         <div>
-          <p>For my PhD I worked with rapid evaporative ionisation mass spectrometry (REIMS). A laser turns a speck of tissue into vapour, and the instrument sorts what comes off by mass. Each sample becomes 2,080 measurements.</p>
-          <p>Then I put five questions to the data. Each dot below is one method’s score, and the bar through it is one standard deviation. OPLS-DA is the method the field normally uses.</p>
+          <p class="line">I teach computers to read fish.</p>
+          <p>Fins and markings disappear when a fish is processed. Its chemistry doesn’t. I build AI that reads what’s left, so seafood labels can be checked and oceans better protected.</p>
+          <p class="actions"><a class="button" href="#story">Follow the fish</a><a href="#projects">See projects</a></p>
         </div>
+        <p class="role">{{role}}<br>{{affiliation}}</p>
       </div>
-      <div class="tasks">
-        {{tasks}}
-      </div>
-      <p class="note">Balanced test accuracy, from <a href="#wood2026machine">my thesis</a>. The code is in <a href="#fishy-business">Fishy Business</a>.</p>
     </section>
 
-    <section id="now" class="now">
-      <div class="wrap">
-        <div class="intro">
-          <h2>Now: getting the peaks to line up</h2>
-          <div>
-            <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS) to check which species a sample came from. The same compound can reach the detector a little earlier or later each time, so two runs of the same fish may not look alike to a computer.</p>
-            <p>Kaitiakitanga guides this work, along with a wish to protect the sea from illegal, unreported and unregulated fishing.</p>
+    <canvas id="points" aria-hidden="true"></canvas>
+
+    <section class="scene" id="story" data-scene="vapour">
+      <div class="words">
+        <h2>Start with a speck of tissue</h2>
+        <p>A laser heats one tiny spot until it turns to vapour, and an instrument breathes that vapour in. The method is rapid evaporative ionisation mass spectrometry, or REIMS.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="spectrum">
+      <div class="words">
+        <h2>Weigh what comes off</h2>
+        <p>The instrument sorts the vapour by mass and measures how much of each it finds. One sample becomes 2,080 numbers, a chemical fingerprint.</p>
+        <p class="aside">This is a real spectrum from my thesis.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="columns">
+      <div class="words">
+        <h2>Train a model to read it</h2>
+        <p>I gave those fingerprints to transformers, the kind of network behind modern language models, and asked five questions.</p>
+        <p class="legend"><span class="blue">What the standard method, OPLS-DA, gets right.</span> <span class="coral">What my best model adds.</span></p>
+        <p class="aside">Balanced test accuracy, from <a href="#wood2026machine">my thesis</a>. Guessing would score 50% on species and batch, 33% on mixture, and 14% on body part and oil level.</p>
+      </div>
+      <div class="visually-hidden results"><table>
+        <caption>Accuracy on five questions</caption>
+        <thead><tr><th>Question</th><th>Data</th><th>OPLS-DA</th><th>Best model</th></tr></thead>
+        <tbody>{{results_table}}</tbody>
+      </table></div>
+    </section>
+
+    <section class="scene" data-scene="drifted">
+      <div class="words">
+        <h2>Then the clocks disagree</h2>
+        <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS), which spreads a sample out over 45 minutes. The same compound can arrive minutes earlier or later from one batch to the next.</p>
+        <p class="aside">Fish oil runs from five batches, measured between August 2015 and July 2016.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="aligned">
+      <div class="words">
+        <h2>So give them one clock</h2>
+        <p>Joint Align finds the same compounds in every batch, then fits one time warp per batch. The peaks slide into line, and samples measured months apart can be compared.</p>
+        <p><a class="button" href="https://woodrock.github.io/joint-align/">See how Joint Align works</a></p>
+      </div>
+    </section>
+
+    <section class="scene species" id="species" data-scene="species">
+      <div class="words">
+        <h2 class="visually-hidden">Six species from my research</h2>
+        <div class="fish-list">
+          {{species}}
+        </div>
+        <div class="picker" hidden>
+          <div class="view" role="group" aria-label="Show">
+            <button type="button" data-view="fish" aria-pressed="true">Fish</button><button type="button" data-view="chemistry" aria-pressed="false">Chemistry</button>
           </div>
+          <div class="names" role="group" aria-label="Species">{{species_buttons}}</div>
         </div>
-        <figure class="align" id="align" hidden>
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="run-a"/><path class="run-b"/></svg>
-          <div class="control">
-            <label for="shift">Slide the second run until it matches the first</label>
-            <input id="shift" type="range" min="-100" max="100" value="0" step="1">
-            <output for="shift" id="match"></output>
-          </div>
-          <figcaption>Both lines are part of the snapper trace above. I moved the second one sideways.</figcaption>
-        </figure>
-        <p class="after">Real drift also stretches and squeezes, and it changes from batch to batch. <a href="#joint-align">Joint Align</a> corrects for that across many batches at once. <a href="#chroma-dcnn">Chroma DCNN</a> then tells snapper, gurnard, tarakihi and blue cod apart.</p>
       </div>
     </section>
 
-    <section id="papers" class="wrap">
-      <h2>Papers</h2>
-      <ol class="papers">
-        {{publications}}
-      </ol>
-    </section>
+    <div class="sheet" id="sheet">
+      <section class="statement wrap">
+        <p>{{statement}}</p>
+      </section>
 
-    <section id="software" class="wrap">
-      <h2>Software</h2>
-      {{projects}}
-    </section>
-
-    <section id="about" class="about">
-      <div class="wrap">
-        <div>
-          <h2>About</h2>
-          <p class="role">{{role}}, {{affiliation}}</p>
+      <section id="projects" class="wrap">
+        <h2 class="reveal">Projects</h2>
+        <div class="features">
+          {{features}}
         </div>
-        <div class="bio">
+        <ul class="projects">
+          {{projects}}
+        </ul>
+      </section>
+
+      <section id="papers" class="wrap">
+        <h2 class="reveal">Papers</h2>
+        <ol class="papers">
+          {{publications}}
+        </ol>
+      </section>
+
+      <section id="about" class="wrap about">
+        <h2 class="reveal">About</h2>
+        <div class="bio reveal">
           {{about}}
-          <ul><li><a href="mailto:{{email}}">{{email}}</a></li>{{links}}</ul>
         </div>
-      </div>
+        <ol class="path reveal" aria-label="Career so far">
+          {{career}}
+        </ol>
+      </section>
+    </div>
+
+    <section class="end" id="contact" data-scene="shoal">
+      <h2>Let’s talk.</h2>
+      <p><a class="email" href="mailto:{{email}}">{{email}}</a></p>
+      <ul>{{links}}<li><a href="{{repo}}">Site source</a></li></ul>
     </section>
   </main>
 
-  <footer class="wrap"><span>{{name}}, Wellington, Aotearoa New Zealand</span><a href="{{repo}}">Source for this site</a></footer>
-  <script type="application/json" id="trace-data">{{trace_data}}</script>
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="axis" data-for="spectrum"><span style="left:0">77</span><span style="left:25%">308</span><span style="left:50%">538</span><span style="left:75%">769</span><span style="left:100%">999</span><em>mass-to-charge ratio</em></div>
+    <div class="bars" data-for="columns">{{bars}}</div>
+    <div class="batches" data-for="drifted aligned">{{batches}}<div class="axis"><span style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span style="left:100%">45</span><em>minutes</em></div></div>
+    <div class="axis" data-for="chemistry"><span style="left:0">5</span><span style="left:25%">15</span><span style="left:50%">25</span><span style="left:75%">35</span><span style="left:100%">45</span><em>minutes, with heavier ions higher up</em></div>
+  </div>
+  <script type="application/json" id="tasks">{{tasks_json}}</script>
 </body>
 </html>

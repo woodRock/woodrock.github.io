@@ -2,8 +2,15 @@
 
 Personal site for Jesse Wood: research, publications, projects and contact.
 
-Plain HTML and CSS with one small script. No framework and no runtime dependencies.
-Everything except the alignment slider and trace readout works without JavaScript.
+The page opens on a snapper drawn as a cloud of points. As you scroll, the same
+points become its vapour, a mass spectrum, the thesis results, five batches of
+chromatograms and then six species. Below that are projects, papers and a bio.
+
+Plain HTML, CSS and JavaScript modules, with WebGL 2 written by hand. No
+framework and no runtime dependencies. Without WebGL or JavaScript the page
+shows the painted plates and a results table instead, and with reduced motion
+the scenes switch without animating.
+
 A small [Bun](https://bun.sh) script fills the page from JSON content and
 writes the finished site to `docs/`, which GitHub Pages serves from the
 `main` branch.
@@ -13,17 +20,26 @@ writes the finished site to `docs/`, which GitHub Pages serves from the
 ```
 content/
   site.json, publications.json, projects.json   Edited with the `site` command
-  tasks.json   The five research questions, with accuracies from thesis tables 4.2, 4.3, 5.2, 5.3 and 6.2 to 6.4
-  trace.json   Snapper skin chromatogram, digitised from Figure 1 of the 2022 paper
+  tasks.json     The five research questions, with accuracies from thesis tables 4.2, 4.3, 5.2, 5.3 and 6.2 to 6.4
+  species.json   Names, habitats and notes for the species picker
 src/
   index.html, 404.html   Templates with {{placeholders}}
-  site.css, site.js      Styles, and the trace readout, question tabs and alignment slider
-  public/                Copied as-is into docs/ (PDFs, favicon)
-build.ts   Renders src/ + content/ into docs/. Project groups are set here.
+  site.css
+  site.js      Scroll scenes, species picker, navigation, copy buttons
+  ocean.js     The point cloud and the water: shapes and shaders
+  figures.js   Small animated figures beside the featured projects
+  public/      Copied as-is into docs/ (PDFs, favicon, fonts, fish plates)
+  public/signals.json   Real data behind the scenes, see below
+build.ts   Renders src/ + content/ into docs/. Featured projects and career dates are set here.
 dev.ts     Local preview with rebuild and reload on change
 tools/     `site` CLI and TUI for editing content
 docs/      Build output. Committed, served by GitHub Pages.
 ```
+
+`signals.json` holds three things: `spectrum` was digitised from thesis Figure
+3.1, `batches` comes from the Joint Align site's data, and `fingerprints` from
+the Chroma DCNN site's data. The typeface is Mona Sans, under the SIL Open Font
+License in `src/public/fonts/`.
 
 ## Working on the site
 

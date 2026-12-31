@@ -2,279 +2,249 @@
 <html lang="en-NZ">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jesse Wood, AI for reading fish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jesse Wood · AI that reads fish</title>
   <meta name="description" content="Postdoctoral research fellow at Victoria University of Wellington. Deep learning for mass spectrometry and chromatography, applied to seafood authentication and marine conservation.">
-  <meta name="theme-color" content="#f4b5a6">
+  <meta name="theme-color" content="#06303f">
   <meta property="og:title" content="Jesse Wood">
   <meta property="og:description" content="Postdoctoral research fellow at Victoria University of Wellington. Deep learning for mass spectrometry and chromatography, applied to seafood authentication and marine conservation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://woodrock.github.io/">
   <link rel="canonical" href="https://woodrock.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fish/snapper.webp" as="image">
   <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/site.js"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="/site.js" onerror="document.documentElement.classList.replace('js', 'no-ocean')"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <canvas id="water" aria-hidden="true"></canvas>
 
-  <div class="hero">
-    <header>
-      <a class="name" href="/">Jesse Wood</a>
-      <nav aria-label="Main">
-        <a href="#questions">Research</a>
-        <a href="#papers">Papers</a>
-        <a href="#software">Software</a>
-        <a href="#about">About</a>
-        <a href="mailto:jrhwood98@gmail.com">Email</a>
-      </nav>
-    </header>
+  <header class="bar">
+    <a class="mark" href="#top">Jesse Wood</a>
+    <nav aria-label="Main">
+      <a href="#story">Research</a>
+      <a href="#species">Species</a>
+      <a href="#projects">Projects</a>
+      <a href="#papers">Papers</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 
-    <div class="trace" id="trace">
-      <svg viewBox="0 0 4815 100" preserveAspectRatio="none" role="img" aria-label="Gas chromatogram of snapper skin: a flat line broken by a few tall, narrow peaks, most of them near the start.">
-        <path d="M0 100L0 100L1 100L4 100L7 100L10 100L13 100L16 100L19 100L22 100L25 100L28 100L31 100L34 100L37 100L40 100L43 100L46 100L49 99.95L52 99.3L55 99.4L58 99.5L61 99.7L64 100L67 100L70 100L73 100L76 100L79 100L82 100L85 100L87 100L90 100L93 100L96 100L99 100L102 100L105 100L108 100L111 100L114 100L117 100L120 100L123 100L126 100L129 100L132 100L135 100L138 100L141 100L144 100L147 100L150 100L153 99.95L156 100L159 100L162 100L165 100L168 100L171 100L173 100L176 100L179 100L182 100L185 100L188 100L191 100L194 100L197 100L200 100L203 100L206 100L209 100L212 100L215 100L218 100L221 100L224 100L227 100L230 99.95L233 99.95L236 99.95L239 99.95L242 99.95L245 99.95L248 99.95L251 99.95L254 99.95L257 99.85L259 99.6L262 99.5L265 99.4L268 99.4L271 93.65L274 79.9L277 99.5L280 100L283 100L286 100L289 100L292 100L295 100L298 100L301 100L304 100L307 100L310 100L313 100L316 100L319 100L322 100L325 100L328 100L331 100L334 100L337 100L340 100L343 99.95L345 99.95L348 99.85L351 99.85L354 99.85L357 99.85L360 99.85L363 99.85L366 99.6L369 99.3L372 99.4L375 99.5L378 99.6L381 99.7L384 99.95L387 99.95L390 99.95L393 99.95L396 99.95L399 100L402 100L405 100L408 100L411 100L414 100L417 100L420 100L423 100L426 100L429 99.75L431 96.4L434 98.95L437 100L440 100L443 100L446 100L449 100L452 100L455 100L458 100L461 100L464 100L467 100L470 100L473 100L476 100L479 100L482 100L485 100L488 100L491 100L494 100L497 100L500 100L503 100L506 100L509 100L512 100L515 100L517 100L520 100L523 100L526 100L529 100L532 100L535 100L538 100L541 100L544 100L547 100L550 99.85L553 99.85L556 99.75L559 99.6L562 99.4L565 99.4L568 99.4L571 99.4L574 99.4L577 99.4L580 99.4L583 99.4L586 99.15L589 98.75L592 98.65L595 92.15L598 71.25L601 78.7L603 95.85L606 98.85L609 99.3L612 99.3L615 99.3L618 99.4L621 99.4L624 99.4L627 99.4L630 99.4L633 99.4L636 99.4L639 99.4L642 99.4L645 90.8L648 60.45L651 3.7L654 28.85L657 97.2L660 99.75L663 99.85L666 99.95L669 100L672 100L675 100L678 100L681 100L684 100L687 100L690 100L692 100L695 100L698 100L701 100L704 100L707 100L710 100L713 100L716 100L719 100L722 100L725 100L728 100L731 100L734 100L737 100L740 100L743 100L746 100L749 100L752 100L755 100L758 100L761 100L764 100L767 100L770 100L773 99.95L776 99.6L778 99.3L781 99.2L784 99.2L787 99.15L790 99.15L793 97.85L796 99.15L799 99.15L802 99.15L805 99.15L808 99.15L811 99.15L814 99.15L817 99.15L820 99.15L823 98.5L826 99.2L829 99.2L832 99.2L835 99.2L838 99.2L841 99.2L844 99.2L847 99.2L850 99.2L853 99.2L856 99.15L859 99.15L862 99.05L864 98.3L867 99.5L870 99.95L873 99.95L876 99.95L879 99.95L882 99.95L885 99.95L888 99.95L891 99.95L894 99.95L897 99.95L900 99.95L903 100L906 100L909 100L912 100L915 100L918 100L921 100L924 100L927 100L930 100L933 100L936 100L939 99.75L942 98.4L945 97.4L948 98.95L950 100L953 100L956 100L959 100L962 100L965 100L968 100L971 100L974 100L977 100L980 100L983 100L986 100L989 100L992 100L995 100L998 100L1001 100L1004 100L1007 100L1010 100L1013 100L1016 100L1019 100L1022 100L1025 100L1028 100L1031 100L1034 100L1036 100L1039 100L1042 100L1045 100L1048 100L1051 100L1054 100L1057 100L1060 100L1063 100L1066 100L1069 100L1072 100L1075 100L1078 100L1081 100L1084 100L1087 100L1090 100L1093 100L1096 100L1099 100L1102 100L1105 100L1108 100L1111 99.95L1114 99.95L1117 99.95L1120 99.95L1122 99.95L1125 99.95L1128 99.95L1131 99.95L1134 99.95L1137 99.95L1140 99.85L1143 99.4L1146 99.15L1149 99.05L1152 98.85L1155 99.15L1158 99.2L1161 99.6L1164 99.75L1167 99.75L1170 99.75L1173 99.75L1176 99.75L1179 99.75L1182 99.75L1185 99.75L1188 99.75L1191 98.85L1194 98.1L1197 97.85L1200 97.75L1203 97.75L1206 97.75L1208 97.75L1211 97.75L1214 97.75L1217 97.75L1220 93.25L1223 85.3L1226 74.55L1229 59.55L1232 47.8L1235 46.05L1238 88.6L1241 88.7L1244 88.7L1247 88.75L1250 88.85L1253 89.05L1256 92.9L1259 98.1L1262 99.7L1265 99.75L1268 99.85L1271 99.85L1274 99.85L1277 99.85L1280 99.85L1283 99.85L1286 99.85L1289 99.85L1292 99.85L1294 99.75L1297 99.85L1300 100L1303 100L1306 100L1309 100L1312 100L1315 100L1318 100L1321 100L1324 100L1327 100L1330 100L1333 100L1336 99.95L1339 98.3L1342 94.35L1345 87.75L1348 81.55L1351 80.25L1354 90.35L1357 98.2L1360 99.95L1363 99.95L1366 99.95L1369 99.95L1372 99.95L1375 99.95L1378 99.95L1380 100L1383 100L1386 100L1389 100L1392 100L1395 100L1398 100L1401 100L1404 100L1407 100L1410 100L1413 100L1416 100L1419 100L1422 100L1425 100L1428 100L1431 100L1434 100L1437 100L1440 100L1443 100L1446 100L1449 100L1452 100L1455 100L1458 100L1461 100L1464 100L1466 100L1469 100L1472 100L1475 100L1478 100L1481 100L1484 100L1487 100L1490 100L1493 100L1496 100L1499 100L1502 100L1505 100L1508 100L1511 100L1514 100L1517 100L1520 100L1523 100L1526 100L1529 100L1532 100L1535 100L1538 100L1541 100L1544 100L1547 100L1550 100L1552 100L1555 100L1558 100L1561 100L1564 100L1567 100L1570 100L1573 99.95L1576 99.85L1579 99.95L1582 99.95L1585 99.95L1588 100L1591 100L1594 100L1597 100L1600 100L1603 100L1606 100L1609 100L1612 100L1615 100L1618 100L1621 100L1624 100L1627 100L1630 100L1633 100L1636 100L1638 100L1641 100L1644 100L1647 100L1650 100L1653 100L1656 100L1659 100L1662 100L1665 100L1668 100L1671 100L1674 100L1677 100L1680 100L1683 100L1686 100L1689 100L1692 100L1695 100L1698 100L1701 100L1704 100L1707 99.95L1710 99.85L1713 99.85L1716 99.85L1719 99.85L1722 99.85L1724 99.85L1727 99.95L1730 99.95L1733 100L1736 100L1739 100L1742 100L1745 100L1748 100L1751 100L1754 100L1757 100L1760 100L1763 100L1766 100L1769 100L1772 100L1775 100L1778 100L1781 100L1784 100L1787 100L1790 100L1793 100L1796 100L1799 100L1802 100L1805 100L1808 100L1810 100L1813 100L1816 100L1819 100L1822 100L1825 100L1828 100L1831 100L1834 100L1837 100L1840 100L1843 100L1846 100L1849 100L1852 100L1855 100L1858 100L1861 100L1864 100L1867 100L1870 100L1873 100L1876 99.85L1879 99.85L1882 99.95L1885 100L1888 100L1891 100L1894 100L1897 100L1899 100L1902 100L1905 100L1908 100L1911 100L1914 100L1917 100L1920 100L1923 100L1926 100L1929 100L1932 100L1935 100L1938 100L1941 100L1944 100L1947 100L1950 100L1953 100L1956 100L1959 100L1962 100L1965 100L1968 100L1971 100L1974 100L1977 100L1980 100L1983 100L1985 100L1988 100L1991 100L1994 100L1997 100L2000 100L2003 100L2006 100L2009 100L2012 100L2015 99.6L2018 98.85L2021 97.95L2024 97.3L2027 97.75L2030 97.75L2033 97.75L2036 97.75L2039 97.75L2042 97.75L2045 97.75L2048 97.75L2051 97.75L2054 95.9L2057 93.7L2060 92.45L2063 93.15L2066 95.85L2069 98.6L2071 99.85L2074 100L2077 100L2080 100L2083 100L2086 100L2089 100L2092 100L2095 100L2098 100L2101 100L2104 100L2107 100L2110 100L2113 100L2116 100L2119 100L2122 100L2125 100L2128 100L2131 100L2134 100L2137 100L2140 100L2143 100L2146 100L2149 100L2152 100L2155 100L2157 100L2160 100L2163 100L2166 100L2169 100L2172 100L2175 100L2178 100L2181 100L2184 99.95L2187 99.75L2190 99.5L2193 99.5L2196 99.7L2199 99.7L2202 99.75L2205 99.75L2208 99.85L2211 99.95L2214 100L2217 100L2220 100L2223 100L2226 100L2229 100L2232 100L2235 100L2238 100L2241 100L2243 100L2246 100L2249 100L2252 100L2255 100L2258 100L2261 100L2264 100L2267 100L2270 100L2273 100L2276 100L2279 100L2282 100L2285 100L2288 100L2291 100L2294 99.95L2297 99.85L2300 99.75L2303 99.75L2306 99.75L2309 99.75L2312 99.75L2315 99.75L2318 99.75L2321 99.75L2324 99.75L2327 99.6L2329 99.3L2332 99.15L2335 99.05L2338 98.95L2341 98.75L2344 98.4L2347 97.95L2350 98.6L2353 99.15L2356 99.7L2359 100L2362 100L2365 100L2368 100L2371 100L2374 100L2377 100L2380 100L2383 100L2386 100L2389 99.95L2392 99.85L2395 99.6L2398 99.5L2401 99.7L2404 99.85L2407 100L2410 100L2413 100L2415 100L2418 100L2421 100L2424 100L2427 100L2430 100L2433 100L2436 100L2439 100L2442 100L2445 100L2448 100L2451 100L2454 100L2457 100L2460 100L2463 100L2466 100L2469 100L2472 100L2475 100L2478 100L2481 100L2484 100L2487 100L2490 100L2493 100L2496 100L2499 100L2501 100L2504 100L2507 100L2510 100L2513 100L2516 100L2519 100L2522 100L2525 100L2528 100L2531 100L2534 100L2537 100L2540 100L2543 100L2546 100L2549 99.95L2552 99.75L2555 99.7L2558 99.85L2561 100L2564 100L2567 100L2570 100L2573 100L2576 100L2579 100L2582 100L2585 100L2587 100L2590 100L2593 100L2596 100L2599 100L2602 100L2605 100L2608 100L2611 100L2614 100L2617 100L2620 100L2623 100L2626 100L2629 100L2632 100L2635 100L2638 100L2641 100L2644 100L2647 100L2650 100L2653 100L2656 100L2659 100L2662 100L2665 100L2668 100L2671 100L2673 100L2676 100L2679 100L2682 100L2685 100L2688 100L2691 100L2694 100L2697 100L2700 100L2703 100L2706 100L2709 100L2712 100L2715 100L2718 100L2721 100L2724 100L2727 100L2730 100L2733 100L2736 100L2739 100L2742 100L2745 100L2748 100L2751 99.95L2754 100L2757 100L2759 100L2762 100L2765 100L2768 100L2771 100L2774 100L2777 100L2780 100L2783 100L2786 100L2789 100L2792 100L2795 100L2798 100L2801 100L2804 100L2807 100L2810 100L2813 100L2816 100L2819 100L2822 100L2825 100L2828 100L2831 100L2834 100L2837 100L2840 100L2843 100L2845 100L2848 100L2851 100L2854 100L2857 100L2860 100L2863 100L2866 100L2869 100L2872 100L2875 100L2878 100L2881 100L2884 100L2887 100L2890 100L2893 100L2896 100L2899 100L2902 100L2905 100L2908 100L2911 100L2914 100L2917 100L2920 100L2923 100L2926 100L2929 100L2931 100L2934 100L2937 100L2940 100L2943 100L2946 100L2949 100L2952 100L2955 100L2958 100L2961 100L2964 100L2967 100L2970 100L2973 100L2976 100L2979 100L2982 100L2985 100L2988 100L2991 100L2994 100L2997 100L3000 100L3003 100L3006 100L3009 100L3012 100L3015 100L3017 100L3020 100L3023 100L3026 100L3029 100L3032 100L3035 100L3038 100L3041 100L3044 100L3047 100L3050 100L3053 100L3056 100L3059 100L3062 100L3065 100L3068 100L3071 100L3074 100L3077 100L3080 100L3083 100L3086 100L3089 100L3092 100L3095 100L3098 100L3101 100L3103 100L3106 100L3109 100L3112 100L3115 100L3118 100L3121 100L3124 100L3127 100L3130 100L3133 100L3136 100L3139 100L3142 100L3145 100L3148 100L3151 100L3154 100L3157 100L3160 100L3163 100L3166 100L3169 100L3172 100L3175 100L3178 100L3181 100L3184 100L3187 100L3190 100L3192 100L3195 100L3198 100L3201 100L3204 100L3207 100L3210 100L3213 100L3216 100L3219 100L3222 99.95L3225 99.95L3228 99.85L3231 99.85L3234 99.85L3237 99.75L3240 99.7L3243 99.7L3246 99.7L3249 99.7L3252 99.7L3255 99.7L3258 99.7L3261 99.3L3264 97.95L3267 95.65L3270 92.6L3273 89.25L3276 86.1L3278 87.5L3281 91.05L3284 96.95L3287 99.5L3290 100L3293 100L3296 100L3299 100L3302 100L3305 100L3308 100L3311 100L3314 100L3317 100L3320 100L3323 100L3326 99.95L3329 99.6L3332 99.3L3335 99.15L3338 99.15L3341 99.15L3344 99.15L3347 99.15L3350 99.15L3353 99.15L3356 99.15L3359 99.15L3362 98.85L3364 97.55L3367 96.4L3370 95.85L3373 96.95L3376 98.5L3379 99.6L3382 100L3385 100L3388 100L3391 100L3394 100L3397 100L3400 100L3403 100L3406 100L3409 100L3412 100L3415 100L3418 100L3421 100L3424 100L3427 100L3430 100L3433 100L3436 100L3439 100L3442 100L3445 100L3448 100L3450 100L3453 100L3456 100L3459 100L3462 100L3465 99.95L3468 99.85L3471 99.7L3474 99.6L3477 99.75L3480 99.85L3483 99.95L3486 99.95L3489 99.95L3492 99.95L3495 99.95L3498 99.95L3501 100L3504 100L3507 100L3510 100L3513 100L3516 100L3519 100L3522 100L3525 100L3528 100L3531 100L3534 100L3536 100L3539 100L3542 100L3545 100L3548 100L3551 100L3554 100L3557 100L3560 100L3563 100L3566 100L3569 100L3572 100L3575 100L3578 100L3581 100L3584 100L3587 99.95L3590 99.95L3593 99.95L3596 99.95L3599 99.95L3602 99.95L3605 99.95L3608 99.95L3611 99.85L3614 99.85L3617 99.85L3620 99.85L3622 99.85L3625 99.85L3628 99.85L3631 99.85L3634 99.75L3637 99.5L3640 99.5L3643 99.75L3646 100L3649 100L3652 100L3655 100L3658 100L3661 100L3664 100L3667 100L3670 100L3673 100L3676 99.85L3679 99.75L3682 99.95L3685 100L3688 100L3691 100L3694 100L3697 100L3700 100L3703 100L3706 100L3708 100L3711 100L3714 100L3717 100L3720 100L3723 100L3726 100L3729 100L3732 100L3735 100L3738 100L3741 100L3744 100L3747 100L3750 100L3753 100L3756 100L3759 100L3762 100L3765 100L3768 99.75L3771 99.85L3774 100L3777 100L3780 100L3783 100L3786 100L3789 100L3792 100L3794 100L3797 100L3800 100L3803 100L3806 100L3809 100L3812 100L3815 100L3818 100L3821 100L3824 100L3827 100L3830 100L3833 100L3836 100L3839 100L3842 100L3845 100L3848 100L3851 100L3854 100L3857 100L3860 100L3863 100L3866 100L3869 100L3872 100L3875 100L3878 100L3880 100L3883 100L3886 100L3889 100L3892 100L3895 100L3898 100L3901 100L3904 100L3907 100L3910 100L3913 100L3916 100L3919 100L3922 100L3925 100L3928 100L3931 100L3934 100L3937 100L3940 100L3943 100L3946 100L3949 100L3952 100L3955 100L3958 100L3961 100L3964 100L3966 100L3969 100L3972 100L3975 100L3978 100L3981 100L3984 99.85L3987 99.95L3990 99.95L3993 99.95L3996 100L3999 100L4002 100L4005 100L4008 100L4011 100L4014 100L4017 100L4020 100L4023 100L4026 100L4029 100L4032 100L4035 100L4038 100L4041 100L4044 100L4047 100L4050 99.95L4052 99.85L4055 99.75L4058 99.75L4061 99.75L4064 99.75L4067 99.75L4070 99.75L4073 99.75L4076 99.75L4079 99.85L4082 99.95L4085 99.95L4088 99.95L4091 99.95L4094 99.95L4097 99.95L4100 99.95L4103 99.95L4106 99.95L4109 99.95L4112 99.95L4115 99.95L4118 99.95L4121 99.95L4124 99.95L4127 99.95L4130 99.95L4133 99.95L4136 99.95L4138 100L4141 100L4144 100L4147 100L4150 100L4153 100L4156 100L4159 100L4162 100L4165 100L4168 100L4171 100L4174 100L4177 100L4180 100L4183 99.95L4186 99.85L4189 99.2L4192 97.2L4195 99.4L4198 99.6L4201 99.7L4204 99.75L4207 99.95L4210 99.95L4213 99.95L4216 99.95L4219 99.95L4222 99.95L4224 99.95L4227 99.95L4230 99.95L4233 99.95L4236 99.95L4239 99.95L4242 99.95L4245 99.95L4248 99.95L4251 99.95L4254 99.95L4257 99.95L4260 99.95L4263 99.95L4266 99.95L4269 99.95L4272 99.95L4275 99.95L4278 99.95L4281 99.95L4284 99.95L4287 99.95L4290 99.95L4293 99.95L4296 99.95L4299 99.95L4302 99.95L4305 99.95L4308 99.95L4310 99.95L4313 99.95L4316 99.95L4319 99.95L4322 99.95L4325 99.95L4328 99.95L4331 99.95L4334 99.95L4337 99.85L4340 99.7L4343 99.7L4346 99.7L4349 99.7L4352 99.7L4355 99.7L4358 99.7L4361 99.7L4364 99.7L4367 99.6L4370 99.6L4373 99.6L4376 99.6L4379 99.7L4382 99.7L4385 99.7L4388 99.7L4391 99.7L4394 99.7L4397 99.7L4399 99.7L4402 99.7L4405 99.7L4408 99.7L4411 99.7L4414 99.7L4417 99.7L4420 99.6L4423 99.6L4426 99.6L4429 99.3L4432 99.3L4435 99.3L4438 99.3L4441 99.3L4444 99.3L4447 99.3L4450 99.3L4453 99.3L4456 99.3L4459 99.3L4462 99.3L4465 99.3L4468 99.2L4471 99.2L4474 99.2L4477 99.15L4480 98.65L4483 72.35L4485 93.9L4488 97.65L4491 98.4L4494 98.65L4497 98.75L4500 98.75L4503 98.75L4506 98.75L4509 98.75L4512 98.75L4515 98.75L4518 98.75L4521 98.75L4524 98.75L4527 98.65L4530 98.65L4533 98.65L4536 98.65L4539 98.65L4542 98.65L4545 98.6L4548 98.6L4551 98.6L4554 98.6L4557 98.6L4560 98.6L4563 98.5L4566 98.5L4569 98.5L4571 98.5L4574 98.5L4577 98.5L4580 98.5L4583 98.5L4586 98.4L4589 98.4L4592 98.4L4595 98.4L4598 98.4L4601 98.4L4604 98.4L4607 98.4L4610 98.4L4613 98.4L4616 98.4L4619 98.3L4622 98.3L4625 98.3L4628 98.3L4631 98.3L4634 98.3L4637 98.3L4640 98.3L4643 98.3L4646 98.3L4649 98.3L4652 98.3L4655 98.3L4657 98.3L4660 98.3L4663 98.2L4666 98.2L4669 98.2L4672 98.2L4675 98.2L4678 98.2L4681 98.2L4684 98.2L4687 98.3L4690 98.3L4693 98.3L4696 98.3L4699 98.3L4702 98.3L4705 98.3L4708 98.3L4711 98.3L4714 98.3L4717 98.3L4720 98.2L4723 98.2L4726 98.2L4729 98.2L4732 98.2L4735 98.2L4738 98.2L4741 98.2L4743 98.2L4746 98.2L4749 98.2L4752 98.2L4755 98.2L4758 98.2L4761 98.2L4764 98.2L4767 98.2L4770 98.2L4773 98.2L4776 98.2L4779 98.2L4782 98.2L4785 98.2L4788 98.2L4791 98.2L4794 98.3L4797 98.3L4800 98.4L4803 98.5L4806 98.5L4809 98.5L4812 98.5L4815 98.5"/>
-      </svg>
-      <div class="pitch">
-        <h1>This is a snapper.</h1>
-        <p>More precisely, it’s the fatty acids in a snapper’s skin. Turn a fish into oil or meal and its fins and markings are gone, but its chemistry can still give it away.</p>
-        <p>I’m Jesse Wood. I train AI to read that chemistry, so a seafood label can be checked against what’s in the packet.</p>
-      </div>
-      <output class="readout" hidden></output>
-    </div>
-    <p class="source"><span>Gas chromatogram, redrawn from Figure 1 of <a href="#wood2022automated">Automated Fish Classification</a></span><span>Time →</span></p>
-  </div>
-
-  <main id="main">
-    <section id="questions" class="wrap">
-      <div class="intro">
-        <h2>Five questions to ask a fish</h2>
+  <main>
+    <section class="hero" id="top" data-scene="snapper">
+      <h1 aria-label="Jesse Wood"><span class="word" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>e</span></span> <span class="word" aria-hidden="true"><span>W</span><span>o</span><span>o</span><span>d</span></span></h1>
+      <div class="hero-foot">
         <div>
-          <p>For my PhD I worked with rapid evaporative ionisation mass spectrometry (REIMS). A laser turns a speck of tissue into vapour, and the instrument sorts what comes off by mass. Each sample becomes 2,080 measurements.</p>
-          <p>Then I put five questions to the data. Each dot below is one method’s score, and the bar through it is one standard deviation. OPLS-DA is the method the field normally uses.</p>
+          <p class="line">I teach computers to read fish.</p>
+          <p>Fins and markings disappear when a fish is processed. Its chemistry doesn’t. I build AI that reads what’s left, so seafood labels can be checked and oceans better protected.</p>
+          <p class="actions"><a class="button" href="#story">Follow the fish</a><a href="#projects">See projects</a></p>
         </div>
-      </div>
-      <div class="tasks">
-        <section class="task" id="q-species" style="--chance:50%">
-          <div class="task-text">
-            <h3>What species is it?</h3>
-            <p>The easy one. A decision tree that checks just two of the 2,080 measurements scores 99.2%. A mixture-of-experts transformer scores 100%.</p>
-            <p class="samples">106 samples, hoki or mackerel</p>
-          </div>
-          <table>
-            <caption class="visually-hidden">What species is it? Balanced test accuracy by method. Guessing scores 50.0%.</caption>
-            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, 50%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
-            <tbody>
-              <tr class="best"><th scope="row">MoE Transformer</th><td class="plot" aria-hidden="true"><i style="left:100.00%;width:0.00%"></i><b style="left:100%"></b></td><td class="score">100.0%</td></tr>
-              <tr><th scope="row">Ensemble Transformer</th><td class="plot" aria-hidden="true"><i style="left:98.54%;width:1.46%"></i><b style="left:99.67%"></b></td><td class="score">99.7%</td></tr>
-              <tr><th scope="row">Decision tree</th><td class="plot" aria-hidden="true"><i style="left:99.17%;width:0.00%"></i><b style="left:99.17%"></b></td><td class="score">99.2%</td></tr>
-              <tr><th scope="row">Transformer</th><td class="plot" aria-hidden="true"><i style="left:97.50%;width:2.50%"></i><b style="left:99.17%"></b></td><td class="score">99.2%</td></tr>
-              <tr><th scope="row">CNN + LSTM + Transformer</th><td class="plot" aria-hidden="true"><i style="left:97.05%;width:2.95%"></i><b style="left:99%"></b></td><td class="score">99.0%</td></tr>
-              <tr><th scope="row">LSTM</th><td class="plot" aria-hidden="true"><i style="left:97.08%;width:2.92%"></i><b style="left:98.84%"></b></td><td class="score">98.8%</td></tr>
-              <tr><th scope="row">VAE</th><td class="plot" aria-hidden="true"><i style="left:96.70%;width:3.30%"></i><b style="left:98.64%"></b></td><td class="score">98.6%</td></tr>
-              <tr><th scope="row">Mamba</th><td class="plot" aria-hidden="true"><i style="left:96.13%;width:3.87%"></i><b style="left:98.27%"></b></td><td class="score">98.3%</td></tr>
-              <tr><th scope="row">Genetic programming</th><td class="plot" aria-hidden="true"><i style="left:95.30%;width:4.70%"></i><b style="left:97.89%"></b></td><td class="score">97.9%</td></tr>
-              <tr><th scope="row">KAN</th><td class="plot" aria-hidden="true"><i style="left:94.96%;width:4.90%"></i><b style="left:97.41%"></b></td><td class="score">97.4%</td></tr>
-              <tr><th scope="row">CNN</th><td class="plot" aria-hidden="true"><i style="left:93.63%;width:6.37%"></i><b style="left:96.87%"></b></td><td class="score">96.9%</td></tr>
-              <tr class="benchmark"><th scope="row">OPLS-DA</th><td class="plot" aria-hidden="true"><i style="left:91.95%;width:8.05%"></i><b style="left:96.39%"></b></td><td class="score">96.4%</td></tr>
-              <tr><th scope="row">Linear discriminant analysis</th><td class="plot" aria-hidden="true"><i style="left:92.29%;width:0.00%"></i><b style="left:92.29%"></b></td><td class="score">92.3%</td></tr>
-              <tr><th scope="row">Random forest</th><td class="plot" aria-hidden="true"><i style="left:89.49%;width:1.12%"></i><b style="left:90.05%"></b></td><td class="score">90.1%</td></tr>
-              <tr><th scope="row">Voting ensemble</th><td class="plot" aria-hidden="true"><i style="left:87.44%;width:0.80%"></i><b style="left:87.84%"></b></td><td class="score">87.8%</td></tr>
-              <tr><th scope="row">Logistic regression</th><td class="plot" aria-hidden="true"><i style="left:85.21%;width:0.00%"></i><b style="left:85.21%"></b></td><td class="score">85.2%</td></tr>
-              <tr><th scope="row">Support vector machine</th><td class="plot" aria-hidden="true"><i style="left:84.58%;width:0.00%"></i><b style="left:84.58%"></b></td><td class="score">84.6%</td></tr>
-              <tr><th scope="row">k-nearest neighbours</th><td class="plot" aria-hidden="true"><i style="left:79.37%;width:0.00%"></i><b style="left:79.37%"></b></td><td class="score">79.4%</td></tr>
-              <tr><th scope="row">Naive Bayes</th><td class="plot" aria-hidden="true"><i style="left:66.67%;width:0.00%"></i><b style="left:66.67%"></b></td><td class="score">66.7%</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="task" id="q-part" style="--chance:14.29%">
-          <div class="task-text">
-            <h3>Which part of the fish?</h3>
-            <p>With so few samples to learn from, the standard method gets about half of them right. Combining several transformers raises that to 74.1%, though results still vary a lot from run to run.</p>
-            <p class="samples">33 samples: fillets, heads, livers, skins, gonads, guts and frames</p>
-          </div>
-          <table>
-            <caption class="visually-hidden">Which part of the fish? Balanced test accuracy by method. Guessing scores 14.3%.</caption>
-            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, 14%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
-            <tbody>
-              <tr class="best"><th scope="row">Ensemble Transformer</th><td class="plot" aria-hidden="true"><i style="left:68.24%;width:11.78%"></i><b style="left:74.13%"></b></td><td class="score">74.1%</td></tr>
-              <tr><th scope="row">CNN + LSTM + Transformer</th><td class="plot" aria-hidden="true"><i style="left:68.11%;width:11.72%"></i><b style="left:73.97%"></b></td><td class="score">74.0%</td></tr>
-              <tr><th scope="row">Transformer</th><td class="plot" aria-hidden="true"><i style="left:64.23%;width:18.30%"></i><b style="left:73.38%"></b></td><td class="score">73.4%</td></tr>
-              <tr><th scope="row">KAN</th><td class="plot" aria-hidden="true"><i style="left:63.48%;width:19.16%"></i><b style="left:73.06%"></b></td><td class="score">73.1%</td></tr>
-              <tr><th scope="row">VAE</th><td class="plot" aria-hidden="true"><i style="left:58.97%;width:27.68%"></i><b style="left:72.81%"></b></td><td class="score">72.8%</td></tr>
-              <tr><th scope="row">Mamba</th><td class="plot" aria-hidden="true"><i style="left:65.38%;width:14.48%"></i><b style="left:72.62%"></b></td><td class="score">72.6%</td></tr>
-              <tr><th scope="row">MoE Transformer</th><td class="plot" aria-hidden="true"><i style="left:63.29%;width:18.34%"></i><b style="left:72.46%"></b></td><td class="score">72.5%</td></tr>
-              <tr><th scope="row">LSTM</th><td class="plot" aria-hidden="true"><i style="left:62.96%;width:18.30%"></i><b style="left:72.11%"></b></td><td class="score">72.1%</td></tr>
-              <tr><th scope="row">CNN</th><td class="plot" aria-hidden="true"><i style="left:56.66%;width:27.50%"></i><b style="left:70.41%"></b></td><td class="score">70.4%</td></tr>
-              <tr><th scope="row">Random forest</th><td class="plot" aria-hidden="true"><i style="left:61.67%;width:0.00%"></i><b style="left:61.67%"></b></td><td class="score">61.7%</td></tr>
-              <tr><th scope="row">Logistic regression</th><td class="plot" aria-hidden="true"><i style="left:59.58%;width:0.00%"></i><b style="left:59.58%"></b></td><td class="score">59.6%</td></tr>
-              <tr><th scope="row">Genetic programming</th><td class="plot" aria-hidden="true"><i style="left:36.26%;width:38.38%"></i><b style="left:55.45%"></b></td><td class="score">55.5%</td></tr>
-              <tr><th scope="row">Linear discriminant analysis</th><td class="plot" aria-hidden="true"><i style="left:52.92%;width:0.00%"></i><b style="left:52.92%"></b></td><td class="score">52.9%</td></tr>
-              <tr><th scope="row">Support vector machine</th><td class="plot" aria-hidden="true"><i style="left:49.76%;width:5.14%"></i><b style="left:52.33%"></b></td><td class="score">52.3%</td></tr>
-              <tr><th scope="row">Voting ensemble</th><td class="plot" aria-hidden="true"><i style="left:49.76%;width:5.14%"></i><b style="left:52.33%"></b></td><td class="score">52.3%</td></tr>
-              <tr class="benchmark"><th scope="row">OPLS-DA</th><td class="plot" aria-hidden="true"><i style="left:29.01%;width:44.32%"></i><b style="left:51.17%"></b></td><td class="score">51.2%</td></tr>
-              <tr><th scope="row">Naive Bayes</th><td class="plot" aria-hidden="true"><i style="left:48.33%;width:0.00%"></i><b style="left:48.33%"></b></td><td class="score">48.3%</td></tr>
-              <tr><th scope="row">k-nearest neighbours</th><td class="plot" aria-hidden="true"><i style="left:39.17%;width:0.00%"></i><b style="left:39.17%"></b></td><td class="score">39.2%</td></tr>
-              <tr><th scope="row">Decision tree</th><td class="plot" aria-hidden="true"><i style="left:31.15%;width:8.70%"></i><b style="left:35.5%"></b></td><td class="score">35.5%</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="task" id="q-oil" style="--chance:14.29%">
-          <div class="task-text">
-            <h3>Is it contaminated with oil?</h3>
-            <p>The hard one. The best model names the exact level 49.1% of the time. It started out learning to spot mixed species, and that head start helped.</p>
-            <p class="samples">126 samples at seven levels, from 0% to 50% oil</p>
-          </div>
-          <table>
-            <caption class="visually-hidden">Is it contaminated with oil? Balanced test accuracy by method. Guessing scores 14.3%.</caption>
-            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, 14%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
-            <tbody>
-              <tr class="best"><th scope="row">MoE Transformer, transfer learning</th><td class="plot" aria-hidden="true"><i style="left:43.25%;width:11.70%"></i><b style="left:49.1%"></b></td><td class="score">49.1%</td></tr>
-              <tr><th scope="row">Pretrained Transformer</th><td class="plot" aria-hidden="true"><i style="left:43.50%;width:10.14%"></i><b style="left:48.57%"></b></td><td class="score">48.6%</td></tr>
-              <tr><th scope="row">VAE</th><td class="plot" aria-hidden="true"><i style="left:42.79%;width:10.14%"></i><b style="left:47.86%"></b></td><td class="score">47.9%</td></tr>
-              <tr><th scope="row">LSTM</th><td class="plot" aria-hidden="true"><i style="left:42.16%;width:9.48%"></i><b style="left:46.9%"></b></td><td class="score">46.9%</td></tr>
-              <tr><th scope="row">Mamba</th><td class="plot" aria-hidden="true"><i style="left:42.53%;width:6.84%"></i><b style="left:45.95%"></b></td><td class="score">46.0%</td></tr>
-              <tr><th scope="row">MoE Transformer</th><td class="plot" aria-hidden="true"><i style="left:39.91%;width:11.20%"></i><b style="left:45.51%"></b></td><td class="score">45.5%</td></tr>
-              <tr><th scope="row">Transformer</th><td class="plot" aria-hidden="true"><i style="left:39.46%;width:11.46%"></i><b style="left:45.19%"></b></td><td class="score">45.2%</td></tr>
-              <tr><th scope="row">Ensemble Transformer</th><td class="plot" aria-hidden="true"><i style="left:37.63%;width:13.66%"></i><b style="left:44.46%"></b></td><td class="score">44.5%</td></tr>
-              <tr><th scope="row">KAN</th><td class="plot" aria-hidden="true"><i style="left:40.65%;width:7.28%"></i><b style="left:44.29%"></b></td><td class="score">44.3%</td></tr>
-              <tr><th scope="row">CNN</th><td class="plot" aria-hidden="true"><i style="left:32.80%;width:17.26%"></i><b style="left:41.43%"></b></td><td class="score">41.4%</td></tr>
-              <tr><th scope="row">Genetic programming</th><td class="plot" aria-hidden="true"><i style="left:29.60%;width:17.44%"></i><b style="left:38.32%"></b></td><td class="score">38.3%</td></tr>
-              <tr><th scope="row">Random forest</th><td class="plot" aria-hidden="true"><i style="left:30.13%;width:4.64%"></i><b style="left:32.45%"></b></td><td class="score">32.5%</td></tr>
-              <tr><th scope="row">Voting ensemble</th><td class="plot" aria-hidden="true"><i style="left:27.13%;width:2.00%"></i><b style="left:28.13%"></b></td><td class="score">28.1%</td></tr>
-              <tr class="benchmark"><th scope="row">OPLS-DA</th><td class="plot" aria-hidden="true"><i style="left:20.43%;width:12.00%"></i><b style="left:26.43%"></b></td><td class="score">26.4%</td></tr>
-              <tr><th scope="row">Naive Bayes</th><td class="plot" aria-hidden="true"><i style="left:25.54%;width:0.00%"></i><b style="left:25.54%"></b></td><td class="score">25.5%</td></tr>
-              <tr><th scope="row">k-nearest neighbours</th><td class="plot" aria-hidden="true"><i style="left:25.00%;width:0.00%"></i><b style="left:25%"></b></td><td class="score">25.0%</td></tr>
-              <tr><th scope="row">Decision tree</th><td class="plot" aria-hidden="true"><i style="left:21.34%;width:4.12%"></i><b style="left:23.4%"></b></td><td class="score">23.4%</td></tr>
-              <tr><th scope="row">Linear discriminant analysis</th><td class="plot" aria-hidden="true"><i style="left:22.86%;width:0.00%"></i><b style="left:22.86%"></b></td><td class="score">22.9%</td></tr>
-              <tr><th scope="row">Logistic regression</th><td class="plot" aria-hidden="true"><i style="left:20.89%;width:0.00%"></i><b style="left:20.89%"></b></td><td class="score">20.9%</td></tr>
-              <tr><th scope="row">Support vector machine</th><td class="plot" aria-hidden="true"><i style="left:20.54%;width:0.00%"></i><b style="left:20.54%"></b></td><td class="score">20.5%</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="task" id="q-mix" style="--chance:33.33%">
-          <div class="task-text">
-            <h3>Is it one species or a mix?</h3>
-            <p>Before training on this question, one transformer practised filling in hidden parts of a spectrum. That took it from 87.3% to 92.0%.</p>
-            <p class="samples">144 samples: pure hoki, pure mackerel, or both</p>
-          </div>
-          <table>
-            <caption class="visually-hidden">Is it one species or a mix? Balanced test accuracy by method. Guessing scores 33.3%.</caption>
-            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, 33%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
-            <tbody>
-              <tr class="best"><th scope="row">Pretrained Transformer</th><td class="plot" aria-hidden="true"><i style="left:87.42%;width:9.10%"></i><b style="left:91.97%"></b></td><td class="score">92.0%</td></tr>
-              <tr><th scope="row">Ensemble Transformer</th><td class="plot" aria-hidden="true"><i style="left:87.48%;width:8.40%"></i><b style="left:91.68%"></b></td><td class="score">91.7%</td></tr>
-              <tr><th scope="row">LSTM</th><td class="plot" aria-hidden="true"><i style="left:85.88%;width:11.48%"></i><b style="left:91.62%"></b></td><td class="score">91.6%</td></tr>
-              <tr><th scope="row">KAN</th><td class="plot" aria-hidden="true"><i style="left:84.30%;width:13.24%"></i><b style="left:90.92%"></b></td><td class="score">90.9%</td></tr>
-              <tr><th scope="row">Mamba</th><td class="plot" aria-hidden="true"><i style="left:83.46%;width:13.84%"></i><b style="left:90.38%"></b></td><td class="score">90.4%</td></tr>
-              <tr><th scope="row">VAE</th><td class="plot" aria-hidden="true"><i style="left:84.86%;width:9.96%"></i><b style="left:89.84%"></b></td><td class="score">89.8%</td></tr>
-              <tr><th scope="row">MoE Transformer</th><td class="plot" aria-hidden="true"><i style="left:83.20%;width:9.68%"></i><b style="left:88.04%"></b></td><td class="score">88.0%</td></tr>
-              <tr><th scope="row">Transformer</th><td class="plot" aria-hidden="true"><i style="left:82.16%;width:10.18%"></i><b style="left:87.25%"></b></td><td class="score">87.3%</td></tr>
-              <tr><th scope="row">MoE Transformer, transfer learning</th><td class="plot" aria-hidden="true"><i style="left:76.53%;width:13.82%"></i><b style="left:83.44%"></b></td><td class="score">83.4%</td></tr>
-              <tr><th scope="row">CNN</th><td class="plot" aria-hidden="true"><i style="left:77.55%;width:10.96%"></i><b style="left:83.03%"></b></td><td class="score">83.0%</td></tr>
-              <tr class="benchmark"><th scope="row">OPLS-DA</th><td class="plot" aria-hidden="true"><i style="left:72.46%;width:15.00%"></i><b style="left:79.96%"></b></td><td class="score">80.0%</td></tr>
-              <tr><th scope="row">Logistic regression</th><td class="plot" aria-hidden="true"><i style="left:70.82%;width:0.00%"></i><b style="left:70.82%"></b></td><td class="score">70.8%</td></tr>
-              <tr><th scope="row">Linear discriminant analysis</th><td class="plot" aria-hidden="true"><i style="left:70.82%;width:0.00%"></i><b style="left:70.82%"></b></td><td class="score">70.8%</td></tr>
-              <tr><th scope="row">Support vector machine</th><td class="plot" aria-hidden="true"><i style="left:69.51%;width:0.00%"></i><b style="left:69.51%"></b></td><td class="score">69.5%</td></tr>
-              <tr><th scope="row">Voting ensemble</th><td class="plot" aria-hidden="true"><i style="left:67.52%;width:2.48%"></i><b style="left:68.76%"></b></td><td class="score">68.8%</td></tr>
-              <tr><th scope="row">Genetic programming</th><td class="plot" aria-hidden="true"><i style="left:52.19%;width:27.32%"></i><b style="left:65.85%"></b></td><td class="score">65.9%</td></tr>
-              <tr><th scope="row">Random forest</th><td class="plot" aria-hidden="true"><i style="left:61.84%;width:4.26%"></i><b style="left:63.97%"></b></td><td class="score">64.0%</td></tr>
-              <tr><th scope="row">Decision tree</th><td class="plot" aria-hidden="true"><i style="left:61.79%;width:3.44%"></i><b style="left:63.51%"></b></td><td class="score">63.5%</td></tr>
-              <tr><th scope="row">k-nearest neighbours</th><td class="plot" aria-hidden="true"><i style="left:59.38%;width:0.00%"></i><b style="left:59.38%"></b></td><td class="score">59.4%</td></tr>
-              <tr><th scope="row">Naive Bayes</th><td class="plot" aria-hidden="true"><i style="left:50.35%;width:0.00%"></i><b style="left:50.35%"></b></td><td class="score">50.4%</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="task" id="q-batch" style="--chance:50%">
-          <div class="task-text">
-            <h3>Did these two come from the same batch?</h3>
-            <p>I built SpectroSim to answer this without being told which batch any fish came from. It reaches 70.8%. The best model trained on batch labels reaches 62.5%.</p>
-            <p class="samples">2,556 pairs, from 72 fish in 24 batches</p>
-          </div>
-          <table>
-            <caption class="visually-hidden">Did these two come from the same batch? Balanced test accuracy by method. Guessing scores 50.0%.</caption>
-            <thead><tr><th scope="col">Method</th><td class="plot" aria-hidden="true"><span>guessing, 50%</span></td><th scope="col" class="score">Accuracy</th></tr></thead>
-            <tbody>
-              <tr class="best"><th scope="row">SpectroSim, Transformer</th><td class="plot" aria-hidden="true"><i style="left:61.20%;width:19.20%"></i><b style="left:70.8%"></b></td><td class="score">70.8%</td></tr>
-              <tr><th scope="row">SpectroSim, MoE Transformer</th><td class="plot" aria-hidden="true"><i style="left:60.00%;width:20.80%"></i><b style="left:70.4%"></b></td><td class="score">70.4%</td></tr>
-              <tr><th scope="row">SpectroSim, Ensemble Transformer</th><td class="plot" aria-hidden="true"><i style="left:55.10%;width:25.60%"></i><b style="left:67.9%"></b></td><td class="score">67.9%</td></tr>
-              <tr><th scope="row">MoE Transformer, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:55.10%;width:14.80%"></i><b style="left:62.5%"></b></td><td class="score">62.5%</td></tr>
-              <tr><th scope="row">Transformer, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:54.40%;width:14.20%"></i><b style="left:61.5%"></b></td><td class="score">61.5%</td></tr>
-              <tr><th scope="row">Ensemble Transformer, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:53.40%;width:14.80%"></i><b style="left:60.8%"></b></td><td class="score">60.8%</td></tr>
-              <tr><th scope="row">Linear discriminant analysis</th><td class="plot" aria-hidden="true"><i style="left:53.65%;width:5.40%"></i><b style="left:56.35%"></b></td><td class="score">56.4%</td></tr>
-              <tr><th scope="row">k-nearest neighbours</th><td class="plot" aria-hidden="true"><i style="left:52.95%;width:5.48%"></i><b style="left:55.69%"></b></td><td class="score">55.7%</td></tr>
-              <tr><th scope="row">Naive Bayes</th><td class="plot" aria-hidden="true"><i style="left:51.75%;width:6.52%"></i><b style="left:55.01%"></b></td><td class="score">55.0%</td></tr>
-              <tr><th scope="row">Support vector machine</th><td class="plot" aria-hidden="true"><i style="left:51.32%;width:5.74%"></i><b style="left:54.19%"></b></td><td class="score">54.2%</td></tr>
-              <tr><th scope="row">Voting ensemble</th><td class="plot" aria-hidden="true"><i style="left:51.33%;width:5.62%"></i><b style="left:54.14%"></b></td><td class="score">54.1%</td></tr>
-              <tr><th scope="row">Logistic regression</th><td class="plot" aria-hidden="true"><i style="left:50.78%;width:6.24%"></i><b style="left:53.9%"></b></td><td class="score">53.9%</td></tr>
-              <tr class="benchmark"><th scope="row">OPLS-DA</th><td class="plot" aria-hidden="true"><i style="left:50.97%;width:4.44%"></i><b style="left:53.19%"></b></td><td class="score">53.2%</td></tr>
-              <tr><th scope="row">CNN, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:46.60%;width:11.40%"></i><b style="left:52.3%"></b></td><td class="score">52.3%</td></tr>
-              <tr><th scope="row">Decision tree</th><td class="plot" aria-hidden="true"><i style="left:50.34%;width:2.86%"></i><b style="left:51.77%"></b></td><td class="score">51.8%</td></tr>
-              <tr><th scope="row">Mamba, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:43.60%;width:15.40%"></i><b style="left:51.3%"></b></td><td class="score">51.3%</td></tr>
-              <tr><th scope="row">ResNet, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:48.30%;width:5.80%"></i><b style="left:51.2%"></b></td><td class="score">51.2%</td></tr>
-              <tr><th scope="row">SpectroSim, CNN</th><td class="plot" aria-hidden="true"><i style="left:38.20%;width:24.80%"></i><b style="left:50.6%"></b></td><td class="score">50.6%</td></tr>
-              <tr><th scope="row">SpectroSim, Mamba</th><td class="plot" aria-hidden="true"><i style="left:45.90%;width:9.40%"></i><b style="left:50.6%"></b></td><td class="score">50.6%</td></tr>
-              <tr><th scope="row">KAN, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:47.90%;width:5.00%"></i><b style="left:50.4%"></b></td><td class="score">50.4%</td></tr>
-              <tr><th scope="row">Random forest</th><td class="plot" aria-hidden="true"><i style="left:49.88%;width:0.28%"></i><b style="left:50.02%"></b></td><td class="score">50.0%</td></tr>
-              <tr><th scope="row">VAE, trained on labels</th><td class="plot" aria-hidden="true"><i style="left:50.00%;width:0.00%"></i><b style="left:50%"></b></td><td class="score">50.0%</td></tr>
-              <tr><th scope="row">SpectroSim, ResNet</th><td class="plot" aria-hidden="true"><i style="left:41.50%;width:17.00%"></i><b style="left:50%"></b></td><td class="score">50.0%</td></tr>
-              <tr><th scope="row">SpectroSim, KAN</th><td class="plot" aria-hidden="true"><i style="left:50.00%;width:0.00%"></i><b style="left:50%"></b></td><td class="score">50.0%</td></tr>
-              <tr><th scope="row">SpectroSim, VAE</th><td class="plot" aria-hidden="true"><i style="left:50.00%;width:0.00%"></i><b style="left:50%"></b></td><td class="score">50.0%</td></tr>
-            </tbody>
-          </table>
-        </section>
-      </div>
-      <p class="note">Balanced test accuracy, from <a href="#wood2026machine">my thesis</a>. The code is in <a href="#fishy-business">Fishy Business</a>.</p>
-    </section>
-
-    <section id="now" class="now">
-      <div class="wrap">
-        <div class="intro">
-          <h2>Now: getting the peaks to line up</h2>
-          <div>
-            <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS) to check which species a sample came from. The same compound can reach the detector a little earlier or later each time, so two runs of the same fish may not look alike to a computer.</p>
-            <p>Kaitiakitanga guides this work, along with a wish to protect the sea from illegal, unreported and unregulated fishing.</p>
-          </div>
-        </div>
-        <figure class="align" id="align" hidden>
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="run-a"/><path class="run-b"/></svg>
-          <div class="control">
-            <label for="shift">Slide the second run until it matches the first</label>
-            <input id="shift" type="range" min="-100" max="100" value="0" step="1">
-            <output for="shift" id="match"></output>
-          </div>
-          <figcaption>Both lines are part of the snapper trace above. I moved the second one sideways.</figcaption>
-        </figure>
-        <p class="after">Real drift also stretches and squeezes, and it changes from batch to batch. <a href="#joint-align">Joint Align</a> corrects for that across many batches at once. <a href="#chroma-dcnn">Chroma DCNN</a> then tells snapper, gurnard, tarakihi and blue cod apart.</p>
+        <p class="role">Postdoctoral Research Fellow in Artificial Intelligence<br>Te Herenga Waka—Victoria University of Wellington</p>
       </div>
     </section>
 
-    <section id="papers" class="wrap">
-      <h2>Papers</h2>
-      <ol class="papers">
-        <li id="wood2026machine">
-          <p class="year">2026</p>
-          <div>
-            <h3>Machine Learning for Rapid Evaporative Ionization Mass Spectrometry for Marine Biomass Analysis</h3>
-            <p>PhD thesis, Te Herenga Waka—Victoria University of Wellington<br>Jesse Wood</p>
-            <p class="links"><a href="/wood2026machine.pdf">PDF</a> <a href="https://openaccess.wgtn.ac.nz/articles/thesis/Machine_Learning_for_Rapid_Evaporative_Ionization_Mass_Spectrometry_for_Marine_Biomass_Analysis/32682723?file=65576205">Open Access</a> <a href="/wood2022rapid.pdf">Proposal (2022)</a> <a href="https://doi.org/10.26686/mef0-mr46">DOI</a></p>
-            <details><summary>Abstract</summary><p>This thesis advances seafood processing by applying deep learning to Rapid Evaporative Ionization Mass Spectrometry (REIMS) data, enabling automated and accurate marine biomass analysis.</p><p>This research addresses critical industry challenges in quality control, food safety, and fraud prevention. These include foundational tasks like species identification to combat mislabeling fraud and body part classification to optimize by-product utilization and prevent adulteration with offal. It also formalizes novel food safety problems, such as detecting oil contamination (a food safety hazard) and cross-species adulteration (a form of economic fraud). Finally, it tackles batch traceability, a task essential for rapid product recalls that currently relies on costly and impractical physical tagging methods.</p><p>To achieve this, the thesis first establishes a suite of advanced models for foundational tasks species and body part identification, drawing on datasets described in Chapter 3. Specifically, this involves a binary classification dataset of 106 samples for Hoki and Mackerel identification and a multi-class dataset of 33 samples for classifying seven distinct body parts (fillets, heads, livers, skins, gonads, guts, and frames). The work then formalizes and solves novel food safety problems, including oil contamination (seven ordinal concentration levels from 50% to 0% in a 126-sample dataset) and cross-species adulteration (pure Hoki, pure Mackerel, and mixed Hoki-Mackerel samples from a 144-sample dataset), also based on Chapter 3 data. Finally, it introduces a self-supervised framework to address the challenge of batch traceability using a highly imbalanced, pairwise comparison dataset of 2,556 instances, derived from 72 fish samples across 24 distinct batches. The high-dimensional nature of the REIMS data, with 2,080 features per spectrum for all tasks, necessitates sophisticated solutions.</p><p>Key contributions include the development of advanced Transformer architectures, which significantly outperform traditional methods by achieving up to 100% accuracy in species identification. The study also critically evaluates Mixture of Experts (MoE) Transformers to determine optimal configurations and investigates the asymmetric effects of transfer learning across different tasks, namely species identification, body part classification, oil contamination, and cross-species adulteration detection. Furthermore, a comparative analysis of ordinal classification techniques is included, demonstrating that models designed for ordered data significantly reduce error distance in graded contamination tasks. For batch traceability, a novel self-supervised contrastive learning method, SpectroSim, is introduced, which identifies sample origins with 70.8% accuracy without using class labels. Explainable AI techniques are employed to ensure model predictions are interpretable, enhancing trust and providing chemically relevant insights.</p><p>This research is motivated by the need to overcome the limitations of current state-of-the-art analytical methods. The standard approach for REIMS analysis relies on traditional chemometric techniques like Orthogonal Partial Least Squares Discriminant Analysis (OPLS-DA), which are often limited in their ability to model the complex, non-linear, and high-dimensional nature of mass spectra. For the foundational task of species and body part identification, the challenge was to classify samples from complex and high-dimensional REIMS data. This was addressed by developing novel Transformer architectures that achieved near-perfect accuracy (up to 100%), establishing a new performance benchmark. For the novel tasks of oil contamination and cross-species adulteration, the challenge was to detect subtle chemical signatures often masked by the sample’s primary chemical profile. This was solved by adapting advanced models to these difficult classification problems and systematically applying transfer learning, which was found to consistently improve the detection of oil contamination. Finally, for batch traceability, the challenge was to create a method that avoids costly physical tags and the need for impractical supervised labels. This was achieved by developing “SpectroSim”, a self-supervised framework that accurately determines sample origin without labels, offering a practical and cost-effective solution for the industry.</p></details>
-            <details><summary>BibTeX</summary><pre>@phdthesis{wood2026machine,
+    <canvas id="points" aria-hidden="true"></canvas>
+
+    <section class="scene" id="story" data-scene="vapour">
+      <div class="words">
+        <h2>Start with a speck of tissue</h2>
+        <p>A laser heats one tiny spot until it turns to vapour, and an instrument breathes that vapour in. The method is rapid evaporative ionisation mass spectrometry, or REIMS.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="spectrum">
+      <div class="words">
+        <h2>Weigh what comes off</h2>
+        <p>The instrument sorts the vapour by mass and measures how much of each it finds. One sample becomes 2,080 numbers, a chemical fingerprint.</p>
+        <p class="aside">This is a real spectrum from my thesis.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="columns">
+      <div class="words">
+        <h2>Train a model to read it</h2>
+        <p>I gave those fingerprints to transformers, the kind of network behind modern language models, and asked five questions.</p>
+        <p class="legend"><span class="blue">What the standard method, OPLS-DA, gets right.</span> <span class="coral">What my best model adds.</span></p>
+        <p class="aside">Balanced test accuracy, from <a href="#wood2026machine">my thesis</a>. Guessing would score 50% on species and batch, 33% on mixture, and 14% on body part and oil level.</p>
+      </div>
+      <div class="visually-hidden results"><table>
+        <caption>Accuracy on five questions</caption>
+        <thead><tr><th>Question</th><th>Data</th><th>OPLS-DA</th><th>Best model</th></tr></thead>
+        <tbody><tr><th>What species is it?</th><td>106 samples, hoki or mackerel</td><td>96.39%</td><td>100% (MoE Transformer)</td></tr><tr><th>Which part of the fish?</th><td>33 samples: fillets, heads, livers, skins, gonads, guts and frames</td><td>51.17%</td><td>74.13% (Ensemble Transformer)</td></tr><tr><th>Is it contaminated with oil?</th><td>126 samples at seven levels, from 0% to 50% oil</td><td>26.43%</td><td>49.1% (MoE Transformer, transfer learning)</td></tr><tr><th>Is it one species or a mix?</th><td>144 samples: pure hoki, pure mackerel, or both</td><td>79.96%</td><td>91.97% (Pretrained Transformer)</td></tr><tr><th>Did these two come from the same batch?</th><td>2,556 pairs, from 72 fish in 24 batches</td><td>53.19%</td><td>70.8% (SpectroSim, Transformer)</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="scene" data-scene="drifted">
+      <div class="words">
+        <h2>Then the clocks disagree</h2>
+        <p>My postdoc uses gas chromatography–mass spectrometry (GC–MS), which spreads a sample out over 45 minutes. The same compound can arrive minutes earlier or later from one batch to the next.</p>
+        <p class="aside">Fish oil runs from five batches, measured between August 2015 and July 2016.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="aligned">
+      <div class="words">
+        <h2>So give them one clock</h2>
+        <p>Joint Align finds the same compounds in every batch, then fits one time warp per batch. The peaks slide into line, and samples measured months apart can be compared.</p>
+        <p><a class="button" href="https://woodrock.github.io/joint-align/">See how Joint Align works</a></p>
+      </div>
+    </section>
+
+    <section class="scene species" id="species" data-scene="species">
+      <div class="words">
+        <h2 class="visually-hidden">Six species from my research</h2>
+        <div class="fish-list">
+          <article data-species="mackerel">
+            <img src="/fish/mackerel.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Jack mackerel</h3>
+            <p class="latin"><i>Trachurus novaezelandiae</i>, coastal schools</p>
+            <p>Look for a yellow forked tail and a dark spot on the gill cover. Jack mackerel gather in schools in harbours, bays and offshore waters.</p>
+            <p>I used REIMS to tell hoki from jack mackerel, and to work out which part of the fish a sample came from. <a href="#wood2025hook">Hook, Line, and Spectra</a>, <a href="#wood2026machine">PhD thesis</a>.</p>
+          </article>
+          <article data-species="hoki">
+            <img src="/fish/hoki.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Hoki</h3>
+            <p class="latin"><i>Macruronus novaezelandiae</i>, deep water</p>
+            <p>Hoki has a silvery, blue-green body that tapers to a whip-like tail. It is most common at depths of 300 to 600 metres.</p>
+            <p>I used REIMS to tell hoki from jack mackerel, and to work out which part of the fish a sample came from. <a href="#wood2025hook">Hook, Line, and Spectra</a>, <a href="#wood2026machine">PhD thesis</a>.</p>
+          </article>
+          <article data-species="snapper">
+            <img src="/fish/snapper.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Snapper</h3>
+            <p class="latin"><i>Chrysophrys auratus</i>, reefs &amp; sand flats</p>
+            <p>Blue spots stand out against a copper-pink back. Snapper are common in warmer New Zealand waters, over reefs and sandy or muddy bottoms.</p>
+            <p>One of four species I tell apart by their fats, using gas chromatography. <a href="#wood2022automated">Automated Fish Classification</a>, <a href="#chroma-dcnn">Chroma DCNN</a>.</p>
+          </article>
+          <article data-species="tarakihi">
+            <img src="/fish/tarakihi.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Tarakihi</h3>
+            <p class="latin"><i>Nemadactylus macropterus</i>, continental shelf</p>
+            <p>The black band behind the head is the easiest way to spot a tarakihi. The rest of the body is silver-grey, with a long ray extending from the pectoral fin.</p>
+            <p>One of four species I tell apart by their fats, using gas chromatography. <a href="#wood2022automated">Automated Fish Classification</a>, <a href="#chroma-dcnn">Chroma DCNN</a>.</p>
+          </article>
+          <article data-species="gurnard">
+            <img src="/fish/gurnard.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Red gurnard</h3>
+            <p class="latin"><i>Chelidonichthys kumu</i>, sandy seabed</p>
+            <p>Red gurnard spread broad, colourful pectoral fins. Finger-like rays below the fins help them feel along the seabed for food.</p>
+            <p>One of four species I tell apart by their fats, using gas chromatography. <a href="#wood2022automated">Automated Fish Classification</a>, <a href="#chroma-dcnn">Chroma DCNN</a>.</p>
+          </article>
+          <article data-species="blue-cod">
+            <img src="/fish/blue-cod.webp" alt="" width="512" height="350" loading="lazy">
+            <h3>Blue cod</h3>
+            <p class="latin"><i>Parapercis colias</i>, rocky reefs</p>
+            <p>Blue cod are found only in New Zealand waters. This broad-headed fish belongs to the sandperch family and often lives around rocky reefs.</p>
+            <p>One of four species I tell apart by their fats, using gas chromatography. <a href="#wood2022automated">Automated Fish Classification</a>, <a href="#chroma-dcnn">Chroma DCNN</a>.</p>
+          </article>
+        </div>
+        <div class="picker" hidden>
+          <div class="view" role="group" aria-label="Show">
+            <button type="button" data-view="fish" aria-pressed="true">Fish</button><button type="button" data-view="chemistry" aria-pressed="false">Chemistry</button>
+          </div>
+          <div class="names" role="group" aria-label="Species"><button type="button" data-pick="mackerel" aria-pressed="false">Jack mackerel</button><button type="button" data-pick="hoki" aria-pressed="false">Hoki</button><button type="button" data-pick="snapper" aria-pressed="false">Snapper</button><button type="button" data-pick="tarakihi" aria-pressed="false">Tarakihi</button><button type="button" data-pick="gurnard" aria-pressed="false">Red gurnard</button><button type="button" data-pick="blue-cod" aria-pressed="false">Blue cod</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet" id="sheet">
+      <section class="statement wrap">
+        <p><span>My</span> <span>current</span> <span>work</span> <span>at</span> <span>Te</span> <span>Herenga</span> <span>Waka</span> <span>explores</span> <span>how</span> <span>to</span> <span>verify</span> <span>seafood</span> <span>labels</span> <span>with</span> <span>gas</span> <span>chromatography–mass</span> <span>spectrometry</span> <span>(GC–MS).</span> <span>Kaitiakitanga</span> <span>guides</span> <span>this</span> <span>work</span> <span>and</span> <span>my</span> <span>interest</span> <span>in</span> <span>protecting</span> <span>marine</span> <span>resources</span> <span>from</span> <span>illegal,</span> <span>unreported</span> <span>and</span> <span>unregulated</span> <span>fishing.</span></p>
+      </section>
+
+      <section id="projects" class="wrap">
+        <h2 class="reveal">Projects</h2>
+        <div class="features">
+          <article class="feature reveal" id="fishy-business">
+            <figure><canvas data-figure="fishy-business" aria-hidden="true"></canvas><figcaption>To learn from few samples, the model first practises on hidden ones: cover the rest of a spectrum, then predict what comes next.</figcaption></figure>
+            <div>
+              <h3><a href="https://github.com/woodRock/fishy-business">Fishy Business</a></h3>
+              <p>Code for my PhD thesis: transformers, mixture-of-experts and contrastive learning for species, body part, contamination and batch classification from REIMS spectra.</p>
+              <p class="links"><a href="https://github.com/woodRock/fishy-business">Source</a> <a href="https://fishy-business.readthedocs.io/en/latest/">Docs</a></p>
+            </div>
+          </article>
+          <article class="feature reveal" id="joint-align">
+            <figure><canvas data-figure="joint-align" aria-hidden="true"></canvas><figcaption>Peaks from two batches are matched by compound. The links show where each one has to move.</figcaption></figure>
+            <div>
+              <h3><a href="https://woodrock.github.io/joint-align/">Joint Align</a></h3>
+              <p>A Python package for joint retention-time alignment of GC-MS chromatograms across many batches: match peaks by compound, fit one monotone time warp per batch and bring every run into a shared time frame. Plugs into align-bench, with a neural variant in PyTorch.</p>
+              <p class="links"><a href="https://woodrock.github.io/joint-align/">Website</a> <a href="https://github.com/woodRock/joint-align">Source</a></p>
+            </div>
+          </article>
+          <article class="feature reveal" id="chroma-dcnn">
+            <figure><canvas data-figure="chroma-dcnn" aria-hidden="true"></canvas><figcaption>The network reads a run minute by minute. On the right is the mass spectrum at each moment.</figcaption></figure>
+            <div>
+              <h3><a href="https://woodrock.github.io/chroma-dcnn/">Chroma DCNN</a></h3>
+              <p>Identifying Snapper, Gurnard, Tarakihi and Blue Cod from GC-MS lipid profiles with a 1D dilated CNN, pretrained without labels on MoNA and MassBank reference spectra.</p>
+              <p class="links"><a href="https://woodrock.github.io/chroma-dcnn/">Website</a> <a href="https://github.com/woodRock/chroma-dcnn">Source</a></p>
+            </div>
+          </article>
+        </div>
+        <ul class="projects">
+          <li class="reveal" id="gpu-spooler">
+            <h3><a href="https://github.com/woodRock/gpu-spooler">GPU Spooler</a></h3>
+            <p>Queue GPU jobs from your laptop onto SSH-reachable servers. A daemon finds free GPUs, runs jobs detached and streams the logs back. Set up out of the box for the VUW ECS cluster.</p>
+            <p class="links"><a href="https://github.com/woodRock/gpu-spooler">Source</a></p>
+          </li>
+          <li class="reveal" id="taura">
+            <h3><a href="https://github.com/woodRock/taura">Taura</a></h3>
+            <p>A plain-text provenance ledger that links every number, table and figure in a paper back through a checked chain: artifact, result, run, then commit, config and data version. A convention, a CLI and agent rules, not an experiment tracker.</p>
+            <p class="links"><a href="https://github.com/woodRock/taura">Source</a></p>
+          </li>
+          <li class="reveal" id="ruru">
+            <h3><a href="https://github.com/woodRock/ruru">Ruru</a></h3>
+            <p>A local, plain-text literature library. Papers arrive from arXiv, OpenAlex, Crossref and journal feeds, get triaged like email, live as Markdown in git and flow into each paper's .bib. Agents use the same CLI I do.</p>
+            <p class="links"><a href="https://github.com/woodRock/ruru">Source</a></p>
+          </li>
+          <li class="reveal" id="qsh">
+            <h3><a href="https://github.com/woodRock/qsh">qsh</a></h3>
+            <p>A local-first, privacy-focused CLI that brings vision and semantic understanding to the Unix pipe, powered by a 0.8B Qwen model and Rust.</p>
+            <p class="links"><a href="https://github.com/woodRock/qsh">Source</a></p>
+          </li>
+          <li class="reveal" id="cloudy-with-a-chance-of-git-pulls">
+            <h3><a href="https://github.com/woodRock/expert-chainsaw">Cloudy with a Chance of Git Pulls</a></h3>
+            <p>A GitHub Action that writes the local weather forecast into a README every 30 minutes, between hidden markers so nothing else is touched. Written up on HackerNoon.</p>
+            <p class="links"><a href="https://github.com/woodRock/expert-chainsaw">Source</a> <a href="https://hackernoon.com/cloudy-with-a-chance-of-git-pulls-automated-weather-forecasts-with-github-actions-vt4c331a">Article</a></p>
+          </li>
+          <li class="reveal" id="zero-slop">
+            <h3><a href="https://woodrock.github.io/zero-slop/">ZeroSlop</a></h3>
+            <p>A Chrome extension that flags AI-generated and engagement-farmed posts on X, with local heuristics for extraction hooks and a reporting workflow for bot networks.</p>
+            <p class="links"><a href="https://woodrock.github.io/zero-slop/">Website</a> <a href="https://github.com/woodRock/zero-slop">Source</a></p>
+          </li>
+          <li class="reveal" id="teaching-sand-to-dream">
+            <h3><a href="https://woodrock.github.io/teaching-sand-to-dream/">Teaching Sand to Dream</a></h3>
+            <p>Website for my book on how humans taught sand to dream, from Alan Turing to ChatGPT, told without equations for curious non-experts.</p>
+            <p class="links"><a href="https://woodrock.github.io/teaching-sand-to-dream/">Website</a> <a href="https://github.com/woodRock/teaching-sand-to-dream">Source</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="papers" class="wrap">
+        <h2 class="reveal">Papers</h2>
+        <ol class="papers">
+          <li class="reveal" id="wood2026machine">
+            <p class="year">2026</p>
+            <div>
+              <h3>Machine Learning for Rapid Evaporative Ionization Mass Spectrometry for Marine Biomass Analysis</h3>
+              <p>PhD thesis, Te Herenga Waka—Victoria University of Wellington<br>Jesse Wood</p>
+              <p class="links"><a href="/wood2026machine.pdf">PDF</a> <a href="https://openaccess.wgtn.ac.nz/articles/thesis/Machine_Learning_for_Rapid_Evaporative_Ionization_Mass_Spectrometry_for_Marine_Biomass_Analysis/32682723?file=65576205">Open Access</a> <a href="/wood2022rapid.pdf">Proposal (2022)</a> <a href="https://doi.org/10.26686/mef0-mr46">DOI</a> <button type="button" class="copy" data-copy="@phdthesis{wood2026machine,
   title={Machine Learning for Rapid Evaporative Ionization Mass Spectrometry for Marine Biomass Analysis},
   author={Wood, Jesse},
   school={Te Herenga Waka---Victoria University of Wellington},
   year={2026},
   doi={10.26686/mef0-mr46}
-}</pre></details>
-          </div>
-        </li>
-        <li id="wood2025hook">
-          <p class="year">2025</p>
-          <div>
-            <h3>Hook, Line, and Spectra: Machine Learning for Fish Species Identification and Body Part Classification Using Rapid Evaporative Ionization Mass Spectrometry</h3>
-            <p>Journal article, Intelligent Marine Technology and Systems<br>Jesse Wood, Bach Nguyen, Bing Xue, Mengjie Zhang, Daniel Killeen</p>
-            <p class="links"><a href="/wood2025hook.pdf">PDF</a> <a href="https://link.springer.com/article/10.1007/s44295-025-00066-3">Springer</a> <a href="https://doi.org/10.1007/s44295-025-00066-3">DOI</a></p>
-            <details><summary>Abstract</summary><p>Marine biomass composition analysis traditionally requires time-consuming processes and domain expertise. This study demonstrates the effectiveness of rapid evaporative ionization mass spectrometry (REIMS) combined with advanced machine learning (ML) techniques for accurate marine biomass composition determination. Using fish species and body parts as model systems representing diverse biochemical profiles, we investigate various ML methods, including unsupervised pretraining strategies for transformers. The deep learning approaches consistently outperformed traditional machine learning across all tasks. For fish species classification, the pretrained transformer achieved 99.62% accuracy, and for fish body parts classification, the transformer achieved 84.06% accuracy. We further explored the explainability of the best-performing and predominantly black box models using local interpretable model-agnostic explanations and gradient-weighted class activation mapping to identify the important features driving the decisions behind each of the best performing classifiers. REIMS analysis with ML can be an accurate and potentially explainable technique for automated marine biomass composition analysis. Thus, REIMS analysis with ML has potential applications in quality control, product optimization, and food safety monitoring in marine-based industries.</p></details>
-            <details><summary>BibTeX</summary><pre>@article{wood2025hook,
+}" hidden>Copy BibTeX</button></p>
+              <details><summary>Abstract</summary><div><p>This thesis advances seafood processing by applying deep learning to Rapid Evaporative Ionization Mass Spectrometry (REIMS) data, enabling automated and accurate marine biomass analysis.</p><p>This research addresses critical industry challenges in quality control, food safety, and fraud prevention. These include foundational tasks like species identification to combat mislabeling fraud and body part classification to optimize by-product utilization and prevent adulteration with offal. It also formalizes novel food safety problems, such as detecting oil contamination (a food safety hazard) and cross-species adulteration (a form of economic fraud). Finally, it tackles batch traceability, a task essential for rapid product recalls that currently relies on costly and impractical physical tagging methods.</p><p>To achieve this, the thesis first establishes a suite of advanced models for foundational tasks species and body part identification, drawing on datasets described in Chapter 3. Specifically, this involves a binary classification dataset of 106 samples for Hoki and Mackerel identification and a multi-class dataset of 33 samples for classifying seven distinct body parts (fillets, heads, livers, skins, gonads, guts, and frames). The work then formalizes and solves novel food safety problems, including oil contamination (seven ordinal concentration levels from 50% to 0% in a 126-sample dataset) and cross-species adulteration (pure Hoki, pure Mackerel, and mixed Hoki-Mackerel samples from a 144-sample dataset), also based on Chapter 3 data. Finally, it introduces a self-supervised framework to address the challenge of batch traceability using a highly imbalanced, pairwise comparison dataset of 2,556 instances, derived from 72 fish samples across 24 distinct batches. The high-dimensional nature of the REIMS data, with 2,080 features per spectrum for all tasks, necessitates sophisticated solutions.</p><p>Key contributions include the development of advanced Transformer architectures, which significantly outperform traditional methods by achieving up to 100% accuracy in species identification. The study also critically evaluates Mixture of Experts (MoE) Transformers to determine optimal configurations and investigates the asymmetric effects of transfer learning across different tasks, namely species identification, body part classification, oil contamination, and cross-species adulteration detection. Furthermore, a comparative analysis of ordinal classification techniques is included, demonstrating that models designed for ordered data significantly reduce error distance in graded contamination tasks. For batch traceability, a novel self-supervised contrastive learning method, SpectroSim, is introduced, which identifies sample origins with 70.8% accuracy without using class labels. Explainable AI techniques are employed to ensure model predictions are interpretable, enhancing trust and providing chemically relevant insights.</p><p>This research is motivated by the need to overcome the limitations of current state-of-the-art analytical methods. The standard approach for REIMS analysis relies on traditional chemometric techniques like Orthogonal Partial Least Squares Discriminant Analysis (OPLS-DA), which are often limited in their ability to model the complex, non-linear, and high-dimensional nature of mass spectra. For the foundational task of species and body part identification, the challenge was to classify samples from complex and high-dimensional REIMS data. This was addressed by developing novel Transformer architectures that achieved near-perfect accuracy (up to 100%), establishing a new performance benchmark. For the novel tasks of oil contamination and cross-species adulteration, the challenge was to detect subtle chemical signatures often masked by the sample’s primary chemical profile. This was solved by adapting advanced models to these difficult classification problems and systematically applying transfer learning, which was found to consistently improve the detection of oil contamination. Finally, for batch traceability, the challenge was to create a method that avoids costly physical tags and the need for impractical supervised labels. This was achieved by developing “SpectroSim”, a self-supervised framework that accurately determines sample origin without labels, offering a practical and cost-effective solution for the industry.</p></div></details>
+            </div>
+          </li>
+          <li class="reveal" id="wood2025hook">
+            <p class="year">2025</p>
+            <div>
+              <h3>Hook, Line, and Spectra: Machine Learning for Fish Species Identification and Body Part Classification Using Rapid Evaporative Ionization Mass Spectrometry</h3>
+              <p>Journal article, Intelligent Marine Technology and Systems<br>Jesse Wood, Bach Nguyen, Bing Xue, Mengjie Zhang, Daniel Killeen</p>
+              <p class="links"><a href="/wood2025hook.pdf">PDF</a> <a href="https://link.springer.com/article/10.1007/s44295-025-00066-3">Springer</a> <a href="https://doi.org/10.1007/s44295-025-00066-3">DOI</a> <button type="button" class="copy" data-copy="@article{wood2025hook,
   title={Hook, line, and spectra: machine learning for fish species identification and body part classification using rapid evaporative ionization mass spectrometry},
   author={Wood, Jesse and Nguyen, Bach and Xue, Bing and Zhang, Mengjie and Killeen, Daniel},
   journal={Intelligent Marine Technology and Systems},
@@ -283,111 +253,58 @@
   pages={16},
   year={2025},
   publisher={Springer}
-}</pre></details>
-          </div>
-        </li>
-        <li id="wood2022automated">
-          <p class="year">2022</p>
-          <div>
-            <h3>Automated Fish Classification Using Unprocessed Fatty Acid Chromatographic Data: A Machine Learning Approach</h3>
-            <p>Conference paper, Australasian Joint Conference on Artificial Intelligence<br>Jesse Wood, Bach Hoai Nguyen, Bing Xue, Mengjie Zhang, Daniel Killeen</p>
-            <p class="links"><a href="/wood2022automated.pdf">PDF</a> <a href="https://openaccess.wgtn.ac.nz/articles/chapter/Automated_Fish_Classification_Using_Unprocessed_Fatty_Acid_Chromatographic_Data_A_Machine_Learning_Approach/22107473">Open Access</a> <a href="https://doi.org/10.1007/978-3-031-22695-3_36">DOI</a></p>
-            <details><summary>Abstract</summary><p>Fish is approximately 40% edible fillet. The remaining 60% can be processed into low-value fertilizer or high-value pharmaceutical-grade omega-3 concentrates. High-value manufacturing options depend on the composition of the biomass, which varies with fish species, fish tissue and seasonally throughout the year. Fatty acid composition, measured by Gas Chromatography, is an important measure of marine biomass quality. This technique is accurate and precise, but processing and interpreting the results is time-consuming and requires domain-specific expertise. The paper investigates different classification and feature selection algorithms for their ability to automate the processing of Gas Chromatography data. Experiments found that SVM could classify compositionally diverse marine biomass based on raw chromatographic fatty acid data. The SVM model is interpretable through visualization which can highlight important features for classification. Experiments demonstrated that applying feature selection significantly reduced dimensionality and improved classification performance on high-dimensional low sample-size datasets. According to the reduction rate, feature selection could accelerate the classification system up to four times.</p></details>
-            <details><summary>BibTeX</summary><pre>@inproceedings{wood2022automated,
+}" hidden>Copy BibTeX</button></p>
+              <details><summary>Abstract</summary><div><p>Marine biomass composition analysis traditionally requires time-consuming processes and domain expertise. This study demonstrates the effectiveness of rapid evaporative ionization mass spectrometry (REIMS) combined with advanced machine learning (ML) techniques for accurate marine biomass composition determination. Using fish species and body parts as model systems representing diverse biochemical profiles, we investigate various ML methods, including unsupervised pretraining strategies for transformers. The deep learning approaches consistently outperformed traditional machine learning across all tasks. For fish species classification, the pretrained transformer achieved 99.62% accuracy, and for fish body parts classification, the transformer achieved 84.06% accuracy. We further explored the explainability of the best-performing and predominantly black box models using local interpretable model-agnostic explanations and gradient-weighted class activation mapping to identify the important features driving the decisions behind each of the best performing classifiers. REIMS analysis with ML can be an accurate and potentially explainable technique for automated marine biomass composition analysis. Thus, REIMS analysis with ML has potential applications in quality control, product optimization, and food safety monitoring in marine-based industries.</p></div></details>
+            </div>
+          </li>
+          <li class="reveal" id="wood2022automated">
+            <p class="year">2022</p>
+            <div>
+              <h3>Automated Fish Classification Using Unprocessed Fatty Acid Chromatographic Data: A Machine Learning Approach</h3>
+              <p>Conference paper, Australasian Joint Conference on Artificial Intelligence<br>Jesse Wood, Bach Hoai Nguyen, Bing Xue, Mengjie Zhang, Daniel Killeen</p>
+              <p class="links"><a href="/wood2022automated.pdf">PDF</a> <a href="https://openaccess.wgtn.ac.nz/articles/chapter/Automated_Fish_Classification_Using_Unprocessed_Fatty_Acid_Chromatographic_Data_A_Machine_Learning_Approach/22107473">Open Access</a> <a href="https://doi.org/10.1007/978-3-031-22695-3_36">DOI</a> <button type="button" class="copy" data-copy="@inproceedings{wood2022automated,
   title={Automated fish classification using unprocessed fatty acid chromatographic data: a machine learning approach},
   author={Wood, Jesse and Nguyen, Bach Hoai and Xue, Bing and Zhang, Mengjie and Killeen, Daniel},
   booktitle={Australasian Joint Conference on Artificial Intelligence},
   pages={516--529},
   year={2022},
   organization={Springer}
-}</pre></details>
-          </div>
-        </li>
-      </ol>
-    </section>
+}" hidden>Copy BibTeX</button></p>
+              <details><summary>Abstract</summary><div><p>Fish is approximately 40% edible fillet. The remaining 60% can be processed into low-value fertilizer or high-value pharmaceutical-grade omega-3 concentrates. High-value manufacturing options depend on the composition of the biomass, which varies with fish species, fish tissue and seasonally throughout the year. Fatty acid composition, measured by Gas Chromatography, is an important measure of marine biomass quality. This technique is accurate and precise, but processing and interpreting the results is time-consuming and requires domain-specific expertise. The paper investigates different classification and feature selection algorithms for their ability to automate the processing of Gas Chromatography data. Experiments found that SVM could classify compositionally diverse marine biomass based on raw chromatographic fatty acid data. The SVM model is interpretable through visualization which can highlight important features for classification. Experiments demonstrated that applying feature selection significantly reduced dimensionality and improved classification performance on high-dimensional low sample-size datasets. According to the reduction rate, feature selection could accelerate the classification system up to four times.</p></div></details>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-    <section id="software" class="wrap">
-      <h2>Software</h2>
-      <section class="group">
-        <h3>For reading fish</h3>
-        <ul>
-          <li id="fishy-business">
-            <h4><a href="https://github.com/woodRock/fishy-business">Fishy Business</a></h4>
-            <p>Code for my PhD thesis: transformers, mixture-of-experts and contrastive learning for species, body part, contamination and batch classification from REIMS spectra.</p>
-            <p class="links"><a href="https://fishy-business.readthedocs.io/en/latest/">Docs</a></p>
-          </li>
-          <li id="joint-align">
-            <h4><a href="https://woodrock.github.io/joint-align/">Joint Align</a></h4>
-            <p>A Python package for joint retention-time alignment of GC-MS chromatograms across many batches: match peaks by compound, fit one monotone time warp per batch and bring every run into a shared time frame. Plugs into align-bench, with a neural variant in PyTorch.</p>
-            <p class="links"><a href="https://github.com/woodRock/joint-align">Source</a></p>
-          </li>
-          <li id="chroma-dcnn">
-            <h4><a href="https://woodrock.github.io/chroma-dcnn/">Chroma DCNN</a></h4>
-            <p>Identifying Snapper, Gurnard, Tarakihi and Blue Cod from GC-MS lipid profiles with a 1D dilated CNN, pretrained without labels on MoNA and MassBank reference spectra.</p>
-            <p class="links"><a href="https://github.com/woodRock/chroma-dcnn">Source</a></p>
-          </li>
-        </ul>
-      </section>
-      <section class="group">
-        <h3>For doing research</h3>
-        <ul>
-          <li id="gpu-spooler">
-            <h4><a href="https://github.com/woodRock/gpu-spooler">GPU Spooler</a></h4>
-            <p>Queue GPU jobs from your laptop onto SSH-reachable servers. A daemon finds free GPUs, runs jobs detached and streams the logs back. Set up out of the box for the VUW ECS cluster.</p>
-          </li>
-          <li id="taura">
-            <h4><a href="https://github.com/woodRock/taura">Taura</a></h4>
-            <p>A plain-text provenance ledger that links every number, table and figure in a paper back through a checked chain: artifact, result, run, then commit, config and data version. A convention, a CLI and agent rules, not an experiment tracker.</p>
-          </li>
-          <li id="ruru">
-            <h4><a href="https://github.com/woodRock/ruru">Ruru</a></h4>
-            <p>A local, plain-text literature library. Papers arrive from arXiv, OpenAlex, Crossref and journal feeds, get triaged like email, live as Markdown in git and flow into each paper's .bib. Agents use the same CLI I do.</p>
-          </li>
-          <li id="qsh">
-            <h4><a href="https://github.com/woodRock/qsh">qsh</a></h4>
-            <p>A local-first, privacy-focused CLI that brings vision and semantic understanding to the Unix pipe, powered by a 0.8B Qwen model and Rust.</p>
-          </li>
-        </ul>
-      </section>
-      <section class="group">
-        <h3>For everything else</h3>
-        <ul>
-          <li id="cloudy-with-a-chance-of-git-pulls">
-            <h4><a href="https://github.com/woodRock/expert-chainsaw">Cloudy with a Chance of Git Pulls</a></h4>
-            <p>A GitHub Action that writes the local weather forecast into a README every 30 minutes, between hidden markers so nothing else is touched. Written up on HackerNoon.</p>
-            <p class="links"><a href="https://hackernoon.com/cloudy-with-a-chance-of-git-pulls-automated-weather-forecasts-with-github-actions-vt4c331a">Article</a></p>
-          </li>
-          <li id="zero-slop">
-            <h4><a href="https://woodrock.github.io/zero-slop/">ZeroSlop</a></h4>
-            <p>A Chrome extension that flags AI-generated and engagement-farmed posts on X, with local heuristics for extraction hooks and a reporting workflow for bot networks.</p>
-            <p class="links"><a href="https://github.com/woodRock/zero-slop">Source</a></p>
-          </li>
-          <li id="teaching-sand-to-dream">
-            <h4><a href="https://woodrock.github.io/teaching-sand-to-dream/">Teaching Sand to Dream</a></h4>
-            <p>Website for my book on how humans taught sand to dream, from Alan Turing to ChatGPT, told without equations for curious non-experts.</p>
-            <p class="links"><a href="https://github.com/woodRock/teaching-sand-to-dream">Source</a></p>
-          </li>
-        </ul>
-      </section>
-    </section>
-
-    <section id="about" class="about">
-      <div class="wrap">
-        <div>
-          <h2>About</h2>
-          <p class="role">Postdoctoral Research Fellow in Artificial Intelligence, Te Herenga Waka—Victoria University of Wellington</p>
-        </div>
-        <div class="bio">
+      <section id="about" class="wrap about">
+        <h2 class="reveal">About</h2>
+        <div class="bio reveal">
           <p>I am a postdoctoral research fellow in the School of Engineering and Computer Science at Te Herenga Waka—Victoria University of Wellington, working with <a href="https://hiringatemahara.nz/">Hiringa te Mahara</a>, the Aotearoa New Zealand pod of <a href="https://abundant-intelligences.net/">Abundant Intelligences</a>, an Indigenous-led programme that reimagines AI from Indigenous knowledge systems. Hiringa te Mahara centres mātauranga Māori and other Indigenous worldviews in thinking about how AI relates to people and place.</p>
           <p>My postdoc is supervised by <a href="https://people.wgtn.ac.nz/kevin.shedlock">Dr Kevin Shedlock</a>. I collaborate with the <a href="https://www.bioeconomyscience.co.nz/">Bioeconomy Science Institute</a>, formerly Plant &amp; Food Research, and sit on the board of the <a href="https://www.airesearchers.nz/">AI Research Association of Aotearoa New Zealand</a> as the elected representative for postdoctoral researchers.</p>
           <p>I hold a BE (Hons) in Software Engineering and a PhD in Artificial Intelligence. Before the PhD I was a software developer intern and later a contract software engineer at NIWA, New Zealand's National Institute of Water and Atmospheric Research. I still think of code as a scientific instrument: something to build carefully, test and then point at an open question. Off the clock I built a Skyrim-style wellbeing tracker and am currently lost somewhere in Baldur's Gate 3.</p>
-          <ul><li><a href="mailto:jrhwood98@gmail.com">jrhwood98@gmail.com</a></li><li><a href="https://github.com/woodrock">GitHub</a></li><li><a href="https://people.wgtn.ac.nz/jesse.wood/about">University profile</a></li><li><a href="https://scholar.google.com/citations?user=UnUp2S0AAAAJ">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-3756-2122">ORCID</a></li><li><a href="https://www.linkedin.com/in/jrhwood">LinkedIn</a></li><li><a href="/resume.pdf">CV</a></li></ul>
         </div>
-      </div>
+        <ol class="path reveal" aria-label="Career so far">
+          <li style="--from:0.00%;--length:54.55%"><i></i><p><b>BE (Hons), Software Engineering</b><br>Victoria University of Wellington<br><span>2016 to 2022</span></p></li>
+          <li style="--from:36.36%;--length:36.36%"><i></i><p><b>Intern, then contract software engineer</b><br>NIWA<br><span>2020 to 2024</span></p></li>
+          <li style="--from:54.55%;--length:36.36%"><i></i><p><b>PhD, Artificial Intelligence</b><br>Victoria University of Wellington<br><span>2022 to 2026</span></p></li>
+          <li style="--from:90.91%;--length:9.09%"><i></i><p><b>Postdoctoral research fellow</b><br>Hiringa te Mahara, Victoria University of Wellington<br><span>2026 to now</span></p></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="end" id="contact" data-scene="shoal">
+      <h2>Let’s talk.</h2>
+      <p><a class="email" href="mailto:jrhwood98@gmail.com">jrhwood98@gmail.com</a></p>
+      <ul><li><a href="https://github.com/woodrock">GitHub</a></li><li><a href="https://people.wgtn.ac.nz/jesse.wood/about">University profile</a></li><li><a href="https://scholar.google.com/citations?user=UnUp2S0AAAAJ">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-3756-2122">ORCID</a></li><li><a href="https://www.linkedin.com/in/jrhwood">LinkedIn</a></li><li><a href="/resume.pdf">CV</a></li><li><a href="https://github.com/woodrock/woodrock.github.io">Site source</a></li></ul>
     </section>
   </main>
 
-  <footer class="wrap"><span>Jesse Wood, Wellington, Aotearoa New Zealand</span><a href="https://github.com/woodrock/woodrock.github.io">Source for this site</a></footer>
-  <script type="application/json" id="trace-data">[[0,0],[0,0],[1,0],[4,0],[7,0],[10,0],[13,0],[16,0],[19,0],[22,0],[25,0],[28,0],[31,0],[34,0],[37,0],[40,0],[43,0],[46,0],[49,0.01],[52,0.14],[55,0.12],[58,0.1],[61,0.06],[64,0],[67,0],[70,0],[73,0],[76,0],[79,0],[82,0],[85,0],[87,0],[90,0],[93,0],[96,0],[99,0],[102,0],[105,0],[108,0],[111,0],[114,0],[117,0],[120,0],[123,0],[126,0],[129,0],[132,0],[135,0],[138,0],[141,0],[144,0],[147,0],[150,0],[153,0.01],[156,0],[159,0],[162,0],[165,0],[168,0],[171,0],[173,0],[176,0],[179,0],[182,0],[185,0],[188,0],[191,0],[194,0],[197,0],[200,0],[203,0],[206,0],[209,0],[212,0],[215,0],[218,0],[221,0],[224,0],[227,0],[230,0.01],[233,0.01],[236,0.01],[239,0.01],[242,0.01],[245,0.01],[248,0.01],[251,0.01],[254,0.01],[257,0.03],[259,0.08],[262,0.1],[265,0.12],[268,0.12],[271,1.27],[274,4.02],[277,0.1],[280,0],[283,0],[286,0],[289,0],[292,0],[295,0],[298,0],[301,0],[304,0],[307,0],[310,0],[313,0],[316,0],[319,0],[322,0],[325,0],[328,0],[331,0],[334,0],[337,0],[340,0],[343,0.01],[345,0.01],[348,0.03],[351,0.03],[354,0.03],[357,0.03],[360,0.03],[363,0.03],[366,0.08],[369,0.14],[372,0.12],[375,0.1],[378,0.08],[381,0.06],[384,0.01],[387,0.01],[390,0.01],[393,0.01],[396,0.01],[399,0],[402,0],[405,0],[408,0],[411,0],[414,0],[417,0],[420,0],[423,0],[426,0],[429,0.05],[431,0.72],[434,0.21],[437,0],[440,0],[443,0],[446,0],[449,0],[452,0],[455,0],[458,0],[461,0],[464,0],[467,0],[470,0],[473,0],[476,0],[479,0],[482,0],[485,0],[488,0],[491,0],[494,0],[497,0],[500,0],[503,0],[506,0],[509,0],[512,0],[515,0],[517,0],[520,0],[523,0],[526,0],[529,0],[532,0],[535,0],[538,0],[541,0],[544,0],[547,0],[550,0.03],[553,0.03],[556,0.05],[559,0.08],[562,0.12],[565,0.12],[568,0.12],[571,0.12],[574,0.12],[577,0.12],[580,0.12],[583,0.12],[586,0.17],[589,0.25],[592,0.27],[595,1.57],[598,5.75],[601,4.26],[603,0.83],[606,0.23],[609,0.14],[612,0.14],[615,0.14],[618,0.12],[621,0.12],[624,0.12],[627,0.12],[630,0.12],[633,0.12],[636,0.12],[639,0.12],[642,0.12],[645,1.84],[648,7.91],[651,19.26],[654,14.23],[657,0.56],[660,0.05],[663,0.03],[666,0.01],[669,0],[672,0],[675,0],[678,0],[681,0],[684,0],[687,0],[690,0],[692,0],[695,0],[698,0],[701,0],[704,0],[707,0],[710,0],[713,0],[716,0],[719,0],[722,0],[725,0],[728,0],[731,0],[734,0],[737,0],[740,0],[743,0],[746,0],[749,0],[752,0],[755,0],[758,0],[761,0],[764,0],[767,0],[770,0],[773,0.01],[776,0.08],[778,0.14],[781,0.16],[784,0.16],[787,0.17],[790,0.17],[793,0.43],[796,0.17],[799,0.17],[802,0.17],[805,0.17],[808,0.17],[811,0.17],[814,0.17],[817,0.17],[820,0.17],[823,0.3],[826,0.16],[829,0.16],[832,0.16],[835,0.16],[838,0.16],[841,0.16],[844,0.16],[847,0.16],[850,0.16],[853,0.16],[856,0.17],[859,0.17],[862,0.19],[864,0.34],[867,0.1],[870,0.01],[873,0.01],[876,0.01],[879,0.01],[882,0.01],[885,0.01],[888,0.01],[891,0.01],[894,0.01],[897,0.01],[900,0.01],[903,0],[906,0],[909,0],[912,0],[915,0],[918,0],[921,0],[924,0],[927,0],[930,0],[933,0],[936,0],[939,0.05],[942,0.32],[945,0.52],[948,0.21],[950,0],[953,0],[956,0],[959,0],[962,0],[965,0],[968,0],[971,0],[974,0],[977,0],[980,0],[983,0],[986,0],[989,0],[992,0],[995,0],[998,0],[1001,0],[1004,0],[1007,0],[1010,0],[1013,0],[1016,0],[1019,0],[1022,0],[1025,0],[1028,0],[1031,0],[1034,0],[1036,0],[1039,0],[1042,0],[1045,0],[1048,0],[1051,0],[1054,0],[1057,0],[1060,0],[1063,0],[1066,0],[1069,0],[1072,0],[1075,0],[1078,0],[1081,0],[1084,0],[1087,0],[1090,0],[1093,0],[1096,0],[1099,0],[1102,0],[1105,0],[1108,0],[1111,0.01],[1114,0.01],[1117,0.01],[1120,0.01],[1122,0.01],[1125,0.01],[1128,0.01],[1131,0.01],[1134,0.01],[1137,0.01],[1140,0.03],[1143,0.12],[1146,0.17],[1149,0.19],[1152,0.23],[1155,0.17],[1158,0.16],[1161,0.08],[1164,0.05],[1167,0.05],[1170,0.05],[1173,0.05],[1176,0.05],[1179,0.05],[1182,0.05],[1185,0.05],[1188,0.05],[1191,0.23],[1194,0.38],[1197,0.43],[1200,0.45],[1203,0.45],[1206,0.45],[1208,0.45],[1211,0.45],[1214,0.45],[1217,0.45],[1220,1.35],[1223,2.94],[1226,5.09],[1229,8.09],[1232,10.44],[1235,10.79],[1238,2.28],[1241,2.26],[1244,2.26],[1247,2.25],[1250,2.23],[1253,2.19],[1256,1.42],[1259,0.38],[1262,0.06],[1265,0.05],[1268,0.03],[1271,0.03],[1274,0.03],[1277,0.03],[1280,0.03],[1283,0.03],[1286,0.03],[1289,0.03],[1292,0.03],[1294,0.05],[1297,0.03],[1300,0],[1303,0],[1306,0],[1309,0],[1312,0],[1315,0],[1318,0],[1321,0],[1324,0],[1327,0],[1330,0],[1333,0],[1336,0.01],[1339,0.34],[1342,1.13],[1345,2.45],[1348,3.69],[1351,3.95],[1354,1.93],[1357,0.36],[1360,0.01],[1363,0.01],[1366,0.01],[1369,0.01],[1372,0.01],[1375,0.01],[1378,0.01],[1380,0],[1383,0],[1386,0],[1389,0],[1392,0],[1395,0],[1398,0],[1401,0],[1404,0],[1407,0],[1410,0],[1413,0],[1416,0],[1419,0],[1422,0],[1425,0],[1428,0],[1431,0],[1434,0],[1437,0],[1440,0],[1443,0],[1446,0],[1449,0],[1452,0],[1455,0],[1458,0],[1461,0],[1464,0],[1466,0],[1469,0],[1472,0],[1475,0],[1478,0],[1481,0],[1484,0],[1487,0],[1490,0],[1493,0],[1496,0],[1499,0],[1502,0],[1505,0],[1508,0],[1511,0],[1514,0],[1517,0],[1520,0],[1523,0],[1526,0],[1529,0],[1532,0],[1535,0],[1538,0],[1541,0],[1544,0],[1547,0],[1550,0],[1552,0],[1555,0],[1558,0],[1561,0],[1564,0],[1567,0],[1570,0],[1573,0.01],[1576,0.03],[1579,0.01],[1582,0.01],[1585,0.01],[1588,0],[1591,0],[1594,0],[1597,0],[1600,0],[1603,0],[1606,0],[1609,0],[1612,0],[1615,0],[1618,0],[1621,0],[1624,0],[1627,0],[1630,0],[1633,0],[1636,0],[1638,0],[1641,0],[1644,0],[1647,0],[1650,0],[1653,0],[1656,0],[1659,0],[1662,0],[1665,0],[1668,0],[1671,0],[1674,0],[1677,0],[1680,0],[1683,0],[1686,0],[1689,0],[1692,0],[1695,0],[1698,0],[1701,0],[1704,0],[1707,0.01],[1710,0.03],[1713,0.03],[1716,0.03],[1719,0.03],[1722,0.03],[1724,0.03],[1727,0.01],[1730,0.01],[1733,0],[1736,0],[1739,0],[1742,0],[1745,0],[1748,0],[1751,0],[1754,0],[1757,0],[1760,0],[1763,0],[1766,0],[1769,0],[1772,0],[1775,0],[1778,0],[1781,0],[1784,0],[1787,0],[1790,0],[1793,0],[1796,0],[1799,0],[1802,0],[1805,0],[1808,0],[1810,0],[1813,0],[1816,0],[1819,0],[1822,0],[1825,0],[1828,0],[1831,0],[1834,0],[1837,0],[1840,0],[1843,0],[1846,0],[1849,0],[1852,0],[1855,0],[1858,0],[1861,0],[1864,0],[1867,0],[1870,0],[1873,0],[1876,0.03],[1879,0.03],[1882,0.01],[1885,0],[1888,0],[1891,0],[1894,0],[1897,0],[1899,0],[1902,0],[1905,0],[1908,0],[1911,0],[1914,0],[1917,0],[1920,0],[1923,0],[1926,0],[1929,0],[1932,0],[1935,0],[1938,0],[1941,0],[1944,0],[1947,0],[1950,0],[1953,0],[1956,0],[1959,0],[1962,0],[1965,0],[1968,0],[1971,0],[1974,0],[1977,0],[1980,0],[1983,0],[1985,0],[1988,0],[1991,0],[1994,0],[1997,0],[2000,0],[2003,0],[2006,0],[2009,0],[2012,0],[2015,0.08],[2018,0.23],[2021,0.41],[2024,0.54],[2027,0.45],[2030,0.45],[2033,0.45],[2036,0.45],[2039,0.45],[2042,0.45],[2045,0.45],[2048,0.45],[2051,0.45],[2054,0.82],[2057,1.26],[2060,1.51],[2063,1.37],[2066,0.83],[2069,0.28],[2071,0.03],[2074,0],[2077,0],[2080,0],[2083,0],[2086,0],[2089,0],[2092,0],[2095,0],[2098,0],[2101,0],[2104,0],[2107,0],[2110,0],[2113,0],[2116,0],[2119,0],[2122,0],[2125,0],[2128,0],[2131,0],[2134,0],[2137,0],[2140,0],[2143,0],[2146,0],[2149,0],[2152,0],[2155,0],[2157,0],[2160,0],[2163,0],[2166,0],[2169,0],[2172,0],[2175,0],[2178,0],[2181,0],[2184,0.01],[2187,0.05],[2190,0.1],[2193,0.1],[2196,0.06],[2199,0.06],[2202,0.05],[2205,0.05],[2208,0.03],[2211,0.01],[2214,0],[2217,0],[2220,0],[2223,0],[2226,0],[2229,0],[2232,0],[2235,0],[2238,0],[2241,0],[2243,0],[2246,0],[2249,0],[2252,0],[2255,0],[2258,0],[2261,0],[2264,0],[2267,0],[2270,0],[2273,0],[2276,0],[2279,0],[2282,0],[2285,0],[2288,0],[2291,0],[2294,0.01],[2297,0.03],[2300,0.05],[2303,0.05],[2306,0.05],[2309,0.05],[2312,0.05],[2315,0.05],[2318,0.05],[2321,0.05],[2324,0.05],[2327,0.08],[2329,0.14],[2332,0.17],[2335,0.19],[2338,0.21],[2341,0.25],[2344,0.32],[2347,0.41],[2350,0.28],[2353,0.17],[2356,0.06],[2359,0],[2362,0],[2365,0],[2368,0],[2371,0],[2374,0],[2377,0],[2380,0],[2383,0],[2386,0],[2389,0.01],[2392,0.03],[2395,0.08],[2398,0.1],[2401,0.06],[2404,0.03],[2407,0],[2410,0],[2413,0],[2415,0],[2418,0],[2421,0],[2424,0],[2427,0],[2430,0],[2433,0],[2436,0],[2439,0],[2442,0],[2445,0],[2448,0],[2451,0],[2454,0],[2457,0],[2460,0],[2463,0],[2466,0],[2469,0],[2472,0],[2475,0],[2478,0],[2481,0],[2484,0],[2487,0],[2490,0],[2493,0],[2496,0],[2499,0],[2501,0],[2504,0],[2507,0],[2510,0],[2513,0],[2516,0],[2519,0],[2522,0],[2525,0],[2528,0],[2531,0],[2534,0],[2537,0],[2540,0],[2543,0],[2546,0],[2549,0.01],[2552,0.05],[2555,0.06],[2558,0.03],[2561,0],[2564,0],[2567,0],[2570,0],[2573,0],[2576,0],[2579,0],[2582,0],[2585,0],[2587,0],[2590,0],[2593,0],[2596,0],[2599,0],[2602,0],[2605,0],[2608,0],[2611,0],[2614,0],[2617,0],[2620,0],[2623,0],[2626,0],[2629,0],[2632,0],[2635,0],[2638,0],[2641,0],[2644,0],[2647,0],[2650,0],[2653,0],[2656,0],[2659,0],[2662,0],[2665,0],[2668,0],[2671,0],[2673,0],[2676,0],[2679,0],[2682,0],[2685,0],[2688,0],[2691,0],[2694,0],[2697,0],[2700,0],[2703,0],[2706,0],[2709,0],[2712,0],[2715,0],[2718,0],[2721,0],[2724,0],[2727,0],[2730,0],[2733,0],[2736,0],[2739,0],[2742,0],[2745,0],[2748,0],[2751,0.01],[2754,0],[2757,0],[2759,0],[2762,0],[2765,0],[2768,0],[2771,0],[2774,0],[2777,0],[2780,0],[2783,0],[2786,0],[2789,0],[2792,0],[2795,0],[2798,0],[2801,0],[2804,0],[2807,0],[2810,0],[2813,0],[2816,0],[2819,0],[2822,0],[2825,0],[2828,0],[2831,0],[2834,0],[2837,0],[2840,0],[2843,0],[2845,0],[2848,0],[2851,0],[2854,0],[2857,0],[2860,0],[2863,0],[2866,0],[2869,0],[2872,0],[2875,0],[2878,0],[2881,0],[2884,0],[2887,0],[2890,0],[2893,0],[2896,0],[2899,0],[2902,0],[2905,0],[2908,0],[2911,0],[2914,0],[2917,0],[2920,0],[2923,0],[2926,0],[2929,0],[2931,0],[2934,0],[2937,0],[2940,0],[2943,0],[2946,0],[2949,0],[2952,0],[2955,0],[2958,0],[2961,0],[2964,0],[2967,0],[2970,0],[2973,0],[2976,0],[2979,0],[2982,0],[2985,0],[2988,0],[2991,0],[2994,0],[2997,0],[3000,0],[3003,0],[3006,0],[3009,0],[3012,0],[3015,0],[3017,0],[3020,0],[3023,0],[3026,0],[3029,0],[3032,0],[3035,0],[3038,0],[3041,0],[3044,0],[3047,0],[3050,0],[3053,0],[3056,0],[3059,0],[3062,0],[3065,0],[3068,0],[3071,0],[3074,0],[3077,0],[3080,0],[3083,0],[3086,0],[3089,0],[3092,0],[3095,0],[3098,0],[3101,0],[3103,0],[3106,0],[3109,0],[3112,0],[3115,0],[3118,0],[3121,0],[3124,0],[3127,0],[3130,0],[3133,0],[3136,0],[3139,0],[3142,0],[3145,0],[3148,0],[3151,0],[3154,0],[3157,0],[3160,0],[3163,0],[3166,0],[3169,0],[3172,0],[3175,0],[3178,0],[3181,0],[3184,0],[3187,0],[3190,0],[3192,0],[3195,0],[3198,0],[3201,0],[3204,0],[3207,0],[3210,0],[3213,0],[3216,0],[3219,0],[3222,0.01],[3225,0.01],[3228,0.03],[3231,0.03],[3234,0.03],[3237,0.05],[3240,0.06],[3243,0.06],[3246,0.06],[3249,0.06],[3252,0.06],[3255,0.06],[3258,0.06],[3261,0.14],[3264,0.41],[3267,0.87],[3270,1.48],[3273,2.15],[3276,2.78],[3278,2.5],[3281,1.79],[3284,0.61],[3287,0.1],[3290,0],[3293,0],[3296,0],[3299,0],[3302,0],[3305,0],[3308,0],[3311,0],[3314,0],[3317,0],[3320,0],[3323,0],[3326,0.01],[3329,0.08],[3332,0.14],[3335,0.17],[3338,0.17],[3341,0.17],[3344,0.17],[3347,0.17],[3350,0.17],[3353,0.17],[3356,0.17],[3359,0.17],[3362,0.23],[3364,0.49],[3367,0.72],[3370,0.83],[3373,0.61],[3376,0.3],[3379,0.08],[3382,0],[3385,0],[3388,0],[3391,0],[3394,0],[3397,0],[3400,0],[3403,0],[3406,0],[3409,0],[3412,0],[3415,0],[3418,0],[3421,0],[3424,0],[3427,0],[3430,0],[3433,0],[3436,0],[3439,0],[3442,0],[3445,0],[3448,0],[3450,0],[3453,0],[3456,0],[3459,0],[3462,0],[3465,0.01],[3468,0.03],[3471,0.06],[3474,0.08],[3477,0.05],[3480,0.03],[3483,0.01],[3486,0.01],[3489,0.01],[3492,0.01],[3495,0.01],[3498,0.01],[3501,0],[3504,0],[3507,0],[3510,0],[3513,0],[3516,0],[3519,0],[3522,0],[3525,0],[3528,0],[3531,0],[3534,0],[3536,0],[3539,0],[3542,0],[3545,0],[3548,0],[3551,0],[3554,0],[3557,0],[3560,0],[3563,0],[3566,0],[3569,0],[3572,0],[3575,0],[3578,0],[3581,0],[3584,0],[3587,0.01],[3590,0.01],[3593,0.01],[3596,0.01],[3599,0.01],[3602,0.01],[3605,0.01],[3608,0.01],[3611,0.03],[3614,0.03],[3617,0.03],[3620,0.03],[3622,0.03],[3625,0.03],[3628,0.03],[3631,0.03],[3634,0.05],[3637,0.1],[3640,0.1],[3643,0.05],[3646,0],[3649,0],[3652,0],[3655,0],[3658,0],[3661,0],[3664,0],[3667,0],[3670,0],[3673,0],[3676,0.03],[3679,0.05],[3682,0.01],[3685,0],[3688,0],[3691,0],[3694,0],[3697,0],[3700,0],[3703,0],[3706,0],[3708,0],[3711,0],[3714,0],[3717,0],[3720,0],[3723,0],[3726,0],[3729,0],[3732,0],[3735,0],[3738,0],[3741,0],[3744,0],[3747,0],[3750,0],[3753,0],[3756,0],[3759,0],[3762,0],[3765,0],[3768,0.05],[3771,0.03],[3774,0],[3777,0],[3780,0],[3783,0],[3786,0],[3789,0],[3792,0],[3794,0],[3797,0],[3800,0],[3803,0],[3806,0],[3809,0],[3812,0],[3815,0],[3818,0],[3821,0],[3824,0],[3827,0],[3830,0],[3833,0],[3836,0],[3839,0],[3842,0],[3845,0],[3848,0],[3851,0],[3854,0],[3857,0],[3860,0],[3863,0],[3866,0],[3869,0],[3872,0],[3875,0],[3878,0],[3880,0],[3883,0],[3886,0],[3889,0],[3892,0],[3895,0],[3898,0],[3901,0],[3904,0],[3907,0],[3910,0],[3913,0],[3916,0],[3919,0],[3922,0],[3925,0],[3928,0],[3931,0],[3934,0],[3937,0],[3940,0],[3943,0],[3946,0],[3949,0],[3952,0],[3955,0],[3958,0],[3961,0],[3964,0],[3966,0],[3969,0],[3972,0],[3975,0],[3978,0],[3981,0],[3984,0.03],[3987,0.01],[3990,0.01],[3993,0.01],[3996,0],[3999,0],[4002,0],[4005,0],[4008,0],[4011,0],[4014,0],[4017,0],[4020,0],[4023,0],[4026,0],[4029,0],[4032,0],[4035,0],[4038,0],[4041,0],[4044,0],[4047,0],[4050,0.01],[4052,0.03],[4055,0.05],[4058,0.05],[4061,0.05],[4064,0.05],[4067,0.05],[4070,0.05],[4073,0.05],[4076,0.05],[4079,0.03],[4082,0.01],[4085,0.01],[4088,0.01],[4091,0.01],[4094,0.01],[4097,0.01],[4100,0.01],[4103,0.01],[4106,0.01],[4109,0.01],[4112,0.01],[4115,0.01],[4118,0.01],[4121,0.01],[4124,0.01],[4127,0.01],[4130,0.01],[4133,0.01],[4136,0.01],[4138,0],[4141,0],[4144,0],[4147,0],[4150,0],[4153,0],[4156,0],[4159,0],[4162,0],[4165,0],[4168,0],[4171,0],[4174,0],[4177,0],[4180,0],[4183,0.01],[4186,0.03],[4189,0.16],[4192,0.56],[4195,0.12],[4198,0.08],[4201,0.06],[4204,0.05],[4207,0.01],[4210,0.01],[4213,0.01],[4216,0.01],[4219,0.01],[4222,0.01],[4224,0.01],[4227,0.01],[4230,0.01],[4233,0.01],[4236,0.01],[4239,0.01],[4242,0.01],[4245,0.01],[4248,0.01],[4251,0.01],[4254,0.01],[4257,0.01],[4260,0.01],[4263,0.01],[4266,0.01],[4269,0.01],[4272,0.01],[4275,0.01],[4278,0.01],[4281,0.01],[4284,0.01],[4287,0.01],[4290,0.01],[4293,0.01],[4296,0.01],[4299,0.01],[4302,0.01],[4305,0.01],[4308,0.01],[4310,0.01],[4313,0.01],[4316,0.01],[4319,0.01],[4322,0.01],[4325,0.01],[4328,0.01],[4331,0.01],[4334,0.01],[4337,0.03],[4340,0.06],[4343,0.06],[4346,0.06],[4349,0.06],[4352,0.06],[4355,0.06],[4358,0.06],[4361,0.06],[4364,0.06],[4367,0.08],[4370,0.08],[4373,0.08],[4376,0.08],[4379,0.06],[4382,0.06],[4385,0.06],[4388,0.06],[4391,0.06],[4394,0.06],[4397,0.06],[4399,0.06],[4402,0.06],[4405,0.06],[4408,0.06],[4411,0.06],[4414,0.06],[4417,0.06],[4420,0.08],[4423,0.08],[4426,0.08],[4429,0.14],[4432,0.14],[4435,0.14],[4438,0.14],[4441,0.14],[4444,0.14],[4447,0.14],[4450,0.14],[4453,0.14],[4456,0.14],[4459,0.14],[4462,0.14],[4465,0.14],[4468,0.16],[4471,0.16],[4474,0.16],[4477,0.17],[4480,0.27],[4483,5.53],[4485,1.22],[4488,0.47],[4491,0.32],[4494,0.27],[4497,0.25],[4500,0.25],[4503,0.25],[4506,0.25],[4509,0.25],[4512,0.25],[4515,0.25],[4518,0.25],[4521,0.25],[4524,0.25],[4527,0.27],[4530,0.27],[4533,0.27],[4536,0.27],[4539,0.27],[4542,0.27],[4545,0.28],[4548,0.28],[4551,0.28],[4554,0.28],[4557,0.28],[4560,0.28],[4563,0.3],[4566,0.3],[4569,0.3],[4571,0.3],[4574,0.3],[4577,0.3],[4580,0.3],[4583,0.3],[4586,0.32],[4589,0.32],[4592,0.32],[4595,0.32],[4598,0.32],[4601,0.32],[4604,0.32],[4607,0.32],[4610,0.32],[4613,0.32],[4616,0.32],[4619,0.34],[4622,0.34],[4625,0.34],[4628,0.34],[4631,0.34],[4634,0.34],[4637,0.34],[4640,0.34],[4643,0.34],[4646,0.34],[4649,0.34],[4652,0.34],[4655,0.34],[4657,0.34],[4660,0.34],[4663,0.36],[4666,0.36],[4669,0.36],[4672,0.36],[4675,0.36],[4678,0.36],[4681,0.36],[4684,0.36],[4687,0.34],[4690,0.34],[4693,0.34],[4696,0.34],[4699,0.34],[4702,0.34],[4705,0.34],[4708,0.34],[4711,0.34],[4714,0.34],[4717,0.34],[4720,0.36],[4723,0.36],[4726,0.36],[4729,0.36],[4732,0.36],[4735,0.36],[4738,0.36],[4741,0.36],[4743,0.36],[4746,0.36],[4749,0.36],[4752,0.36],[4755,0.36],[4758,0.36],[4761,0.36],[4764,0.36],[4767,0.36],[4770,0.36],[4773,0.36],[4776,0.36],[4779,0.36],[4782,0.36],[4785,0.36],[4788,0.36],[4791,0.36],[4794,0.34],[4797,0.34],[4800,0.32],[4803,0.3],[4806,0.3],[4809,0.3],[4812,0.3],[4815,0.3]]</script>
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="axis" data-for="spectrum"><span style="left:0">77</span><span style="left:25%">308</span><span style="left:50%">538</span><span style="left:75%">769</span><span style="left:100%">999</span><em>mass-to-charge ratio</em></div>
+    <div class="bars" data-for="columns"><div style="--best:100%;--standard:96.39%"><b data-count="100">100%</b><i>96%</i><span>Species</span></div><div style="--best:74.13%;--standard:51.17%"><b data-count="74">74%</b><i>51%</i><span>Body part</span></div><div style="--best:49.1%;--standard:26.43%"><b data-count="49">49%</b><i>26%</i><span>Oil level</span></div><div style="--best:91.97%;--standard:79.96%"><b data-count="92">92%</b><i>80%</i><span>Mixture</span></div><div style="--best:70.8%;--standard:53.19%"><b data-count="71">71%</b><i>53%</i><span>Batch</span></div></div>
+    <div class="batches" data-for="drifted aligned"><span>Aug 2015</span><span>Sep 2015</span><span>Jan 2016</span><span>Apr 2016</span><span>Jul 2016</span><div class="axis"><span style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span style="left:100%">45</span><em>minutes</em></div></div>
+    <div class="axis" data-for="chemistry"><span style="left:0">5</span><span style="left:25%">15</span><span style="left:50%">25</span><span style="left:75%">35</span><span style="left:100%">45</span><em>minutes, with heavier ions higher up</em></div>
+  </div>
+  <script type="application/json" id="tasks">[{"standard":96.39,"best":100},{"standard":51.17,"best":74.13},{"standard":26.43,"best":49.1},{"standard":79.96,"best":91.97},{"standard":53.19,"best":70.8}]</script>
 </body>
 </html>

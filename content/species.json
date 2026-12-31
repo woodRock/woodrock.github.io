@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mackerel",
+    "name": "Jack mackerel",
+    "latin": "Trachurus novaezelandiae",
+    "habitat": "Coastal schools",
+    "description": "Look for a yellow forked tail and a dark spot on the gill cover. Jack mackerel gather in schools in harbours, bays and offshore waters.",
+    "study": "reims"
+  },
+  {
+    "id": "hoki",
+    "name": "Hoki",
+    "latin": "Macruronus novaezelandiae",
+    "habitat": "Deep water",
+    "description": "Hoki has a silvery, blue-green body that tapers to a whip-like tail. It is most common at depths of 300 to 600 metres.",
+    "study": "reims"
+  },
+  {
+    "id": "snapper",
+    "name": "Snapper",
+    "latin": "Chrysophrys auratus",
+    "habitat": "Reefs & sand flats",
+    "description": "Blue spots stand out against a copper-pink back. Snapper are common in warmer New Zealand waters, over reefs and sandy or muddy bottoms.",
+    "study": "chromatography"
+  },
+  {
+    "id": "tarakihi",
+    "name": "Tarakihi",
+    "latin": "Nemadactylus macropterus",
+    "habitat": "Continental shelf",
+    "description": "The black band behind the head is the easiest way to spot a tarakihi. The rest of the body is silver-grey, with a long ray extending from the pectoral fin.",
+    "study": "chromatography"
+  },
+  {
+    "id": "gurnard",
+    "name": "Red gurnard",
+    "latin": "Chelidonichthys kumu",
+    "habitat": "Sandy seabed",
+    "description": "Red gurnard spread broad, colourful pectoral fins. Finger-like rays below the fins help them feel along the seabed for food.",
+    "study": "chromatography"
+  },
+  {
+    "id": "blue-cod",
+    "name": "Blue cod",
+    "latin": "Parapercis colias",
+    "habitat": "Rocky reefs",
+    "description": "Blue cod are found only in New Zealand waters. This broad-headed fish belongs to the sandperch family and often lives around rocky reefs.",
+    "study": "chromatography"
+  }
+]
