@@ -2,7 +2,8 @@
 
 Personal site for Jesse Wood: research, publications, projects and contact.
 
-Plain HTML and CSS, no JavaScript. No framework and no runtime dependencies.
+Plain HTML and CSS with one small script. No framework and no runtime dependencies.
+Everything except the alignment slider and trace readout works without JavaScript.
 A small [Bun](https://bun.sh) script fills the page from JSON content and
 writes the finished site to `docs/`, which GitHub Pages serves from the
 `main` branch.
@@ -31,6 +32,9 @@ bun install        # once, for editor types only
 bun run dev        # build, serve on http://localhost:3000, rebuild on change
 bun run build      # one-off build into docs/
 ```
+
+Restart `bun run dev` after editing `build.ts`; it only picks up changes in
+`src/` and `content/`.
 
 Commit `docs/` together with the source change. CI runs `bun run check`,
 which rebuilds and fails if the committed `docs/` differs from the source.

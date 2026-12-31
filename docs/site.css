@@ -45,6 +45,7 @@ nav a:hover { text-decoration: underline; }
 .readout { position: absolute; top: 0; bottom: 0; left: var(--x); border-left: 1px solid var(--ink); padding: 0 .5rem; font-size: .875rem; line-height: 1.4; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
 .readout.flip { translate: -100%; border-left: 0; border-right: 1px solid var(--ink); }
 .source { display: flex; justify-content: space-between; gap: 1rem; max-width: none; margin: 0; padding: .6rem clamp(1.25rem, 3vw, 2.5rem) .8rem; font-size: .875rem; }
+.source span:last-child { white-space: nowrap; }
 
 main > section { padding-block: clamp(4rem, 9vw, 7.5rem); }
 .intro { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
@@ -139,7 +140,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .trace { display: block; }
   .trace svg { position: static; display: block; height: 42svh; }
   .pitch { margin: .5rem 1.25rem 1.5rem; }
-  .trace { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .trace { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; }
+  .readout { top: auto; height: 42svh; }
   .intro, .task, .papers > li, .group, .about > div { grid-template-columns: minmax(0, 1fr); }
   .tasks.live { display: block; min-height: 0; }
   .tasks.live .task { display: block; padding: 0; border: 0; }
