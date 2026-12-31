@@ -14,6 +14,7 @@ const DARK = "#0f3a50";
 const NIGHT = "#04202f";
 
 const TALL = 88; // cells from top to bottom
+const WIDE = 140; // fewest cells across that every figure fits in
 const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
 const ease = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
@@ -433,8 +434,11 @@ export async function startFigures(canvases, still) {
     const tools = pen(context);
     let cols = 0;
     const measure = () => {
-      const cell = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--px")) || 3;
-      cols = Math.max(60, Math.floor(canvas.parentElement.clientWidth / cell));
+      const room = canvas.parentElement.clientWidth;
+      const page = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--px")) || 3;
+      // Big windows have big cells, but the column stops growing: use smaller cells there.
+      const cell = Math.max(1, Math.min(page, Math.floor(room / WIDE)));
+      cols = Math.max(60, Math.floor(room / cell));
       canvas.width = cols;
       canvas.height = TALL;
       canvas.style.width = `${cols * cell}px`;
@@ -446,7 +450,10 @@ export async function startFigures(canvases, still) {
       draw(tools, cols, TALL, time);
     };
     let time = still ? STILLS[canvas.dataset.figure] ?? 7.4 : 0;
-    new ResizeObserver(() => { measure(); paint(time); }).observe(canvas.parentElement);
+    const fit = () => { measure(); paint(time); };
+    new ResizeObserver(fit).observe(canvas.parentElement);
+    // The page's cell can change while the column stays the same width.
+    new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
     if (still) continue;
 
     let visible = false;
