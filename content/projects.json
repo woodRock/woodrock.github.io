@@ -48,7 +48,7 @@
       "PyTorch",
       "scikit-learn"
     ],
-    "description": "Identifying Snapper, Gurnard, Tarakihi and Blue Cod from GC-MS lipid profiles with a 1D dilated CNN, pretrained without labels on MoNA and MassBank reference spectra.",
+    "description": "Identifying Snapper, Gurnard, Tarakihi and Blue Cod from full 2D GC-MS chromatograms (retention time × m/z). A dilated CNN slides along retention time, pretrained without labels on MoNA and MassBank reference spectra.",
     "links": [
       {
         "label": "Source",
